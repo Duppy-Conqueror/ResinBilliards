@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "${mod_id}",
+	"version": "${mod_version}",
+	"name": "${mod_name}",
+	"description": "${mod_description}",
+	"authors": [
+		"${mod_authors}"
+	],
+	"contact": {
+		"sources": "${mod_github}",
+		"issues": "${mod_issues}"
+	},
+	"license": "${mod_license}",
+	"icon": "assets/resinbilliards/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.duppy_conqueror.resinbilliards.ResinBilliards"
+		],
+		"client": [
+			"net.duppy_conqueror.resinbilliards.client.ResinBilliardsClient"
+		],
+		"fabric-datagen": [
+			"net.duppy_conqueror.resinbilliards.client.ResinBilliardsDataGenerator"
+		]
+	},
+	"mixins": [
+		"resinbilliards.mixins.json",
+		{
+			"config": "resinbilliards.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.1",
+		"minecraft": "~26.2-",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
