@@ -1,0 +1,120 @@
+package net.duppy_conqueror.resinbilliards.client.data;
+
+import net.duppy_conqueror.resinbilliards.block.ModBlocks;
+import net.duppy_conqueror.resinbilliards.client.data.model.ModMaterials;
+import net.duppy_conqueror.resinbilliards.client.data.model.ModModelTemplates;
+import net.duppy_conqueror.resinbilliards.client.data.model.ModTextureSlots;
+import net.duppy_conqueror.resinbilliards.utils.ColorUtils;
+import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColorCollection;
+
+public class ModModelProvider extends FabricModelProvider {
+    public ModModelProvider(FabricPackOutput output) {
+        super(output);
+    }
+
+    @Override
+    public void generateBlockStateModels(BlockModelGenerators generators) {
+        // Smooth
+        generators.createTrivialCube(ModBlocks.SMOOTH_RESIN_BLOCK);
+        ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.forEach(generators::createTrivialCube);
+        generators.createTrivialCube(ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK);
+
+        // Smooth Labelled
+        ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor ->
+            generateSmoothResinBlocksLabelled(generators,
+                ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS_LABELLED.pick(dyeColor),
+                ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor),
+                SMOOTH_LABELS.pick(dyeColor)
+            )
+        );
+        generateSmoothResinBlocksLabelled(generators, ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED, ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK, ModMaterials.LABEL_BEE);
+
+        // Striped
+        ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor ->
+            generateStripedResinBlocks(generators,
+                ModBlocks.STAINED_STRIPED_RESIN_BLOCKS.pick(dyeColor),
+                ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor)
+            )
+        );
+        generateStripedResinBlocks(generators, ModBlocks.GOLDEN_STRIPED_RESIN_BLOCK, ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK);
+
+        // Striped Labelled
+        ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor ->
+            generateStripedResinBlocksLabelled(generators,
+                ModBlocks.STAINED_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor),
+                ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor),
+                STRIPED_LABELS.pick(dyeColor)
+            )
+        );
+        generateStripedResinBlocksLabelled(generators, ModBlocks.GOLDEN_STRIPED_RESIN_BLOCK_LABELLED, ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK, ModMaterials.LABEL_SNOUT);
+    }
+
+    @Override
+    public void generateItemModels(ItemModelGenerators generators) {
+
+    }
+
+    private void generateSmoothResinBlocksLabelled(BlockModelGenerators generators, final Block block, final Block baseTextureBlock, final Material label) {
+        final Material baseTexture = TextureMapping.getBlockTexture(baseTextureBlock);
+        final TextureMapping textures = new TextureMapping()
+            .put(TextureSlot.ALL, baseTexture)
+            .put(ModTextureSlots.LABEL, label);
+        final Identifier modelId = ModModelTemplates.STAINED_SMOOTH_RESIN_BLOCK_LABELLED.create(block, textures, generators.modelOutput);
+        generators.blockStateOutput.accept(
+            MultiVariantGenerator.dispatch(block, BlockModelGenerators.plainVariant(modelId)).with(BlockModelGenerators.ROTATION_FACING)
+        );
+    }
+
+    private void generateStripedResinBlocks(BlockModelGenerators generators, final Block block, final Block sideTextureBlock) {
+        final Material sideTexture = TextureMapping.getBlockTexture(sideTextureBlock);
+        final TextureMapping textures = new TextureMapping().put(TextureSlot.SIDE, sideTexture);
+        final Identifier modelId = ModModelTemplates.STAINED_STRIPED_RESIN_BLOCK.create(block, textures, generators.modelOutput);
+        final MultiVariant variant = BlockModelGenerators.plainVariant(modelId);
+        generators.blockStateOutput.accept(
+            MultiVariantGenerator.dispatch(block, variant).with(BlockModelGenerators.createRotatedPillar())
+        );
+    }
+
+    private void generateStripedResinBlocksLabelled(BlockModelGenerators generators, final Block block, final Block sideTextureBlock, final Material label) {
+        final Material sideTexture = TextureMapping.getBlockTexture(sideTextureBlock);
+        final TextureMapping textures = new TextureMapping()
+            .put(TextureSlot.SIDE, sideTexture)
+            .put(ModTextureSlots.LABEL, label);
+        final Identifier modelId = ModModelTemplates.STAINED_STRIPED_RESIN_BLOCK_LABELLED.create(block, textures, generators.modelOutput);
+        final MultiVariant variant = BlockModelGenerators.plainVariant(modelId);
+        generators.blockStateOutput.accept(
+            MultiVariantGenerator.dispatch(block, variant).with(BlockModelGenerators.ROTATION_FACING)
+        );
+
+    }
+
+    @Override
+    public String getName() {
+        return "Resin Billiards Models";
+    }
+
+    private static final ColorCollection<Material> SMOOTH_LABELS = ColorUtils.createColorCollection(
+        ModMaterials.LABEL_RED_DOT, ModMaterials.LABEL_HAPPY_GHAST, ModMaterials.LABEL_SKULL, ModMaterials.LABEL_8,
+        ModMaterials.LABEL_7, ModMaterials.LABEL_3, ModMaterials.LABEL_5, ModMaterials.LABEL_1,
+        ModMaterials.LABEL_CREEPER, ModMaterials.LABEL_6, ModMaterials.LABEL_GUARDIAN, ModMaterials.LABEL_ALLAY,
+        ModMaterials.LABEL_2, ModMaterials.LABEL_4, ModMaterials.LABEL_ENDERMAN, ModMaterials.LABEL_SHEEP
+    );
+
+    private static final ColorCollection<Material> STRIPED_LABELS = ColorUtils.createColorCollection(
+        ModMaterials.LABEL_TARGET, ModMaterials.LABEL_GHAST, ModMaterials.LABEL_CREAKING, ModMaterials.LABEL_WITHER,
+        ModMaterials.LABEL_15, ModMaterials.LABEL_11, ModMaterials.LABEL_13, ModMaterials.LABEL_9,
+        ModMaterials.LABEL_SLIME, ModMaterials.LABEL_14, ModMaterials.LABEL_WARDEN, ModMaterials.LABEL_AXOLOTL,
+        ModMaterials.LABEL_10, ModMaterials.LABEL_12, ModMaterials.LABEL_ENDERDRAGON, ModMaterials.LABEL_PIG
+    );
+}
