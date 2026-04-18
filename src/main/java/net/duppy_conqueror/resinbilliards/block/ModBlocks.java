@@ -1,0 +1,229 @@
+package net.duppy_conqueror.resinbilliards.block;
+
+import net.duppy_conqueror.resinbilliards.references.ModBlockItemIds;
+import net.duppy_conqueror.resinbilliards.utils.BlockUtils;
+import net.duppy_conqueror.resinbilliards.utils.ColorUtils;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.references.BlockItemId;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColorCollection;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
+
+import java.util.function.Function;
+
+public class ModBlocks {
+    public static final Block SMOOTH_RESIN_BLOCK;
+
+    public static final Block WHITE_SMOOTH_RESIN_BLOCK;
+    public static final Block LIGHT_GRAY_SMOOTH_RESIN_BLOCK;
+    public static final Block GRAY_SMOOTH_RESIN_BLOCK;
+    public static final Block BLACK_SMOOTH_RESIN_BLOCK;
+    public static final Block BROWN_SMOOTH_RESIN_BLOCK;
+    public static final Block RED_SMOOTH_RESIN_BLOCK;
+    public static final Block ORANGE_SMOOTH_RESIN_BLOCK;
+    public static final Block YELLOW_SMOOTH_RESIN_BLOCK;
+    public static final Block LIME_SMOOTH_RESIN_BLOCK;
+    public static final Block GREEN_SMOOTH_RESIN_BLOCK;
+    public static final Block CYAN_SMOOTH_RESIN_BLOCK;
+    public static final Block LIGHT_BLUE_SMOOTH_RESIN_BLOCK;
+    public static final Block BLUE_SMOOTH_RESIN_BLOCK;
+    public static final Block PURPLE_SMOOTH_RESIN_BLOCK;
+    public static final Block MAGENTA_SMOOTH_RESIN_BLOCK;
+    public static final Block PINK_SMOOTH_RESIN_BLOCK;
+    public static final Block GOLDEN_SMOOTH_RESIN_BLOCK;
+
+    public static final Block WHITE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block LIGHT_GRAY_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block GRAY_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block BLACK_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block BROWN_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block RED_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block ORANGE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block YELLOW_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block LIME_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block GREEN_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block CYAN_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block LIGHT_BLUE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block BLUE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block PURPLE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block MAGENTA_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block PINK_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final Block GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED;
+
+    public static final Block WHITE_STRIPED_RESIN_BLOCK;
+    public static final Block LIGHT_GRAY_STRIPED_RESIN_BLOCK;
+    public static final Block GRAY_STRIPED_RESIN_BLOCK;
+    public static final Block BLACK_STRIPED_RESIN_BLOCK;
+    public static final Block BROWN_STRIPED_RESIN_BLOCK;
+    public static final Block RED_STRIPED_RESIN_BLOCK;
+    public static final Block ORANGE_STRIPED_RESIN_BLOCK;
+    public static final Block YELLOW_STRIPED_RESIN_BLOCK;
+    public static final Block LIME_STRIPED_RESIN_BLOCK;
+    public static final Block GREEN_STRIPED_RESIN_BLOCK;
+    public static final Block CYAN_STRIPED_RESIN_BLOCK;
+    public static final Block LIGHT_BLUE_STRIPED_RESIN_BLOCK;
+    public static final Block BLUE_STRIPED_RESIN_BLOCK;
+    public static final Block PURPLE_STRIPED_RESIN_BLOCK;
+    public static final Block MAGENTA_STRIPED_RESIN_BLOCK;
+    public static final Block PINK_STRIPED_RESIN_BLOCK;
+    public static final Block GOLDEN_STRIPED_RESIN_BLOCK;
+
+    public static final Block WHITE_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block LIGHT_GRAY_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block GRAY_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block BLACK_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block BROWN_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block RED_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block ORANGE_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block YELLOW_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block LIME_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block GREEN_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block CYAN_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block LIGHT_BLUE_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block BLUE_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block PURPLE_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block MAGENTA_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block PINK_STRIPED_RESIN_BLOCK_LABELLED;
+    public static final Block GOLDEN_STRIPED_RESIN_BLOCK_LABELLED;
+
+    public static final ColorCollection<Block> STAINED_SMOOTH_RESIN_BLOCKS;
+    public static final ColorCollection<Block> STAINED_SMOOTH_RESIN_BLOCKS_LABELLED;
+    public static final ColorCollection<Block> STAINED_STRIPED_RESIN_BLOCKS;
+    public static final ColorCollection<Block> STAINED_STRIPED_RESIN_BLOCKS_LABELLED;
+
+    static {
+        SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.SMOOTH_RESIN_BLOCK, Block::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.RESIN)
+        );
+
+        WHITE_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.WHITE));
+        LIGHT_GRAY_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.LIGHT_GRAY_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.LIGHT_GRAY));
+        GRAY_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.GRAY_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.GRAY));
+        BLACK_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.BLACK_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.BLACK));
+        BROWN_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.BROWN_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.BROWN));
+        RED_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.RED_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.BROWN));
+        ORANGE_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.ORANGE_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.ORANGE));
+        YELLOW_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.YELLOW_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.YELLOW));
+        LIME_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.LIME_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.LIME));
+        GREEN_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.GREEN_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.GREEN));
+        CYAN_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.CYAN_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.CYAN));
+        LIGHT_BLUE_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.LIGHT_BLUE_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.LIGHT_BLUE));
+        BLUE_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.BLUE_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.BLUE));
+        PURPLE_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.PURPLE_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.PURPLE));
+        MAGENTA_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.MAGENTA_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.MAGENTA));
+        PINK_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.PINK_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.PINK));
+        GOLDEN_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.GOLDEN_SMOOTH_RESIN_BLOCK, Block::new, goldenResinBlockProperties());
+
+        WHITE_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.WHITE_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.WHITE));
+        LIGHT_GRAY_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.LIGHT_GRAY_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.LIGHT_GRAY));
+        GRAY_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.GRAY_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.GRAY));
+        BLACK_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.BLACK_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.BLACK));
+        BROWN_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.BROWN_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.BROWN));
+        RED_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.RED_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.BROWN));
+        ORANGE_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.ORANGE_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.ORANGE));
+        YELLOW_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.YELLOW_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.YELLOW));
+        LIME_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.LIME_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.LIME));
+        GREEN_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.GREEN_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.GREEN));
+        CYAN_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.CYAN_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.CYAN));
+        LIGHT_BLUE_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.LIGHT_BLUE_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.LIGHT_BLUE));
+        BLUE_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.BLUE_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.BLUE));
+        PURPLE_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.PURPLE_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.PURPLE));
+        MAGENTA_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.MAGENTA_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.MAGENTA));
+        PINK_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.PINK_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.PINK));
+        GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), goldenResinBlockProperties());
+
+        WHITE_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.WHITE));
+        LIGHT_GRAY_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.LIGHT_GRAY_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.LIGHT_GRAY));
+        GRAY_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.GRAY_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.GRAY));
+        BLACK_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.BLACK_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.BLACK));
+        BROWN_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.BROWN_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.BROWN));
+        RED_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.RED_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.BROWN));
+        ORANGE_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.ORANGE_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.ORANGE));
+        YELLOW_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.YELLOW_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.YELLOW));
+        LIME_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.LIME_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.LIME));
+        GREEN_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.GREEN_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.GREEN));
+        CYAN_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.CYAN_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.CYAN));
+        LIGHT_BLUE_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.LIGHT_BLUE_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.LIGHT_BLUE));
+        BLUE_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.BLUE_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.BLUE));
+        PURPLE_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.PURPLE_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.PURPLE));
+        MAGENTA_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.MAGENTA_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.MAGENTA));
+        PINK_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.PINK_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.PINK));
+        GOLDEN_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.GOLDEN_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), goldenResinBlockProperties());
+
+        WHITE_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.WHITE_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.WHITE));
+        LIGHT_GRAY_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.LIGHT_GRAY_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.LIGHT_GRAY));
+        GRAY_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.GRAY_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.GRAY));
+        BLACK_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.BLACK_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.BLACK));
+        BROWN_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.BROWN_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.BROWN));
+        RED_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.RED_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.BROWN));
+        ORANGE_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.ORANGE_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.ORANGE));
+        YELLOW_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.YELLOW_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.YELLOW));
+        LIME_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.LIME_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.LIME));
+        GREEN_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.GREEN_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.GREEN));
+        CYAN_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.CYAN_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.CYAN));
+        LIGHT_BLUE_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.LIGHT_BLUE_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.LIGHT_BLUE));
+        BLUE_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.BLUE_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.BLUE));
+        PURPLE_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.PURPLE_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.PURPLE));
+        MAGENTA_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.MAGENTA_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.MAGENTA));
+        PINK_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.PINK_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.PINK));
+        GOLDEN_STRIPED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.GOLDEN_STRIPED_RESIN_BLOCK_LABELLED, BlockUtils.simpleDirectionalBlockFactory(Direction.UP), goldenResinBlockProperties());
+
+        STAINED_SMOOTH_RESIN_BLOCKS = ColorUtils.createColorCollection(
+            WHITE_SMOOTH_RESIN_BLOCK, LIGHT_GRAY_SMOOTH_RESIN_BLOCK, GRAY_SMOOTH_RESIN_BLOCK, BLACK_SMOOTH_RESIN_BLOCK,
+            BROWN_SMOOTH_RESIN_BLOCK, RED_SMOOTH_RESIN_BLOCK, ORANGE_SMOOTH_RESIN_BLOCK, YELLOW_SMOOTH_RESIN_BLOCK,
+            LIME_SMOOTH_RESIN_BLOCK, GREEN_SMOOTH_RESIN_BLOCK, CYAN_SMOOTH_RESIN_BLOCK, LIGHT_BLUE_SMOOTH_RESIN_BLOCK,
+            BLUE_SMOOTH_RESIN_BLOCK, PURPLE_SMOOTH_RESIN_BLOCK, MAGENTA_SMOOTH_RESIN_BLOCK, PINK_SMOOTH_RESIN_BLOCK
+        );
+
+        STAINED_SMOOTH_RESIN_BLOCKS_LABELLED = ColorUtils.createColorCollection(
+            WHITE_SMOOTH_RESIN_BLOCK_LABELLED, LIGHT_GRAY_SMOOTH_RESIN_BLOCK_LABELLED, GRAY_SMOOTH_RESIN_BLOCK_LABELLED, BLACK_SMOOTH_RESIN_BLOCK_LABELLED,
+            BROWN_SMOOTH_RESIN_BLOCK_LABELLED, RED_SMOOTH_RESIN_BLOCK_LABELLED, ORANGE_SMOOTH_RESIN_BLOCK_LABELLED, YELLOW_SMOOTH_RESIN_BLOCK_LABELLED,
+            LIME_SMOOTH_RESIN_BLOCK_LABELLED, GREEN_SMOOTH_RESIN_BLOCK_LABELLED, CYAN_SMOOTH_RESIN_BLOCK_LABELLED, LIGHT_BLUE_SMOOTH_RESIN_BLOCK_LABELLED,
+            BLUE_SMOOTH_RESIN_BLOCK_LABELLED, PURPLE_SMOOTH_RESIN_BLOCK_LABELLED, MAGENTA_SMOOTH_RESIN_BLOCK_LABELLED, PINK_SMOOTH_RESIN_BLOCK_LABELLED
+        );
+
+        STAINED_STRIPED_RESIN_BLOCKS = ColorUtils.createColorCollection(
+            WHITE_STRIPED_RESIN_BLOCK, LIGHT_GRAY_STRIPED_RESIN_BLOCK, GRAY_STRIPED_RESIN_BLOCK, BLACK_STRIPED_RESIN_BLOCK,
+            BROWN_STRIPED_RESIN_BLOCK, RED_STRIPED_RESIN_BLOCK, ORANGE_STRIPED_RESIN_BLOCK, YELLOW_STRIPED_RESIN_BLOCK,
+            LIME_STRIPED_RESIN_BLOCK, GREEN_STRIPED_RESIN_BLOCK, CYAN_STRIPED_RESIN_BLOCK, LIGHT_BLUE_STRIPED_RESIN_BLOCK,
+            BLUE_STRIPED_RESIN_BLOCK, PURPLE_STRIPED_RESIN_BLOCK, MAGENTA_STRIPED_RESIN_BLOCK, PINK_STRIPED_RESIN_BLOCK
+        );
+
+        STAINED_STRIPED_RESIN_BLOCKS_LABELLED = ColorUtils.createColorCollection(
+            WHITE_STRIPED_RESIN_BLOCK_LABELLED, LIGHT_GRAY_STRIPED_RESIN_BLOCK_LABELLED, GRAY_STRIPED_RESIN_BLOCK_LABELLED, BLACK_STRIPED_RESIN_BLOCK_LABELLED,
+            BROWN_STRIPED_RESIN_BLOCK_LABELLED, RED_STRIPED_RESIN_BLOCK_LABELLED, ORANGE_STRIPED_RESIN_BLOCK_LABELLED, YELLOW_STRIPED_RESIN_BLOCK_LABELLED,
+            LIME_STRIPED_RESIN_BLOCK_LABELLED, GREEN_STRIPED_RESIN_BLOCK_LABELLED, CYAN_STRIPED_RESIN_BLOCK_LABELLED, LIGHT_BLUE_STRIPED_RESIN_BLOCK_LABELLED,
+            BLUE_STRIPED_RESIN_BLOCK_LABELLED, PURPLE_STRIPED_RESIN_BLOCK_LABELLED, MAGENTA_STRIPED_RESIN_BLOCK_LABELLED, PINK_STRIPED_RESIN_BLOCK_LABELLED
+        );
+    }
+
+    public static void init() {
+
+    }
+
+    private static Block registerBlock(final BlockItemId blockItemId, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties properties) {
+        return registerBlock(blockItemId.block(), blockFactory, properties);
+    }
+
+    private static Block registerBlock(final ResourceKey<Block> blockResourceKey, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties properties) {
+        return Registry.register(BuiltInRegistries.BLOCK, blockResourceKey, blockFactory.apply(properties.setId(blockResourceKey)));
+    }
+
+    private static BlockBehaviour.Properties dyedResinBlockProperties(final DyeColor dyeColor) {
+        return BlockBehaviour.Properties.of().mapColor(dyeColor).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.RESIN);
+    }
+
+    private static BlockBehaviour.Properties goldenResinBlockProperties() {
+        return BlockBehaviour.Properties.of()
+            .mapColor(MapColor.GOLD)
+            .instrument(NoteBlockInstrument.BELL)
+            .sound(SoundType.RESIN);
+    }
+}
