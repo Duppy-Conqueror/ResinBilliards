@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "resinbilliards:block/golden_smooth_resin_block"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "resinbilliards:white_smooth_resin_block_from_white_striped_resin_block_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_white_striped_resin_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "resinbilliards:white_striped_resin_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_white_striped_resin_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "resinbilliards:white_smooth_resin_block_from_white_striped_resin_block_stonecutting"
+    ]
+  }
+}

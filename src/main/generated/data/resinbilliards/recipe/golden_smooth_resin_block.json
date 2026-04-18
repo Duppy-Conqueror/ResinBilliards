@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "minecraft:gold_nugget",
+    "X": "resinbilliards:smooth_resin_block"
+  },
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
+  "result": {
+    "id": "resinbilliards:golden_smooth_resin_block"
+  }
+}

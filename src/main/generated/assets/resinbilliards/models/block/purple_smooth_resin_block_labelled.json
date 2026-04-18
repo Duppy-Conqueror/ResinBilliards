@@ -1,0 +1,7 @@
+{
+  "parent": "resinbilliards:block/template_stained_smooth_resin_block_labelled",
+  "textures": {
+    "all": "resinbilliards:block/purple_smooth_resin_block",
+    "label": "resinbilliards:block/label_4"
+  }
+}

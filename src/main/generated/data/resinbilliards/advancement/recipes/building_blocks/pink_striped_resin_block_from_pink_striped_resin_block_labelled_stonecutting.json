@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pink_striped_resin_block_labelled": {
+      "conditions": {
+        "items": [
+          {
+            "items": "resinbilliards:pink_striped_resin_block_labelled"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "resinbilliards:pink_striped_resin_block_from_pink_striped_resin_block_labelled_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pink_striped_resin_block_labelled"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "resinbilliards:pink_striped_resin_block_from_pink_striped_resin_block_labelled_stonecutting"
+    ]
+  }
+}

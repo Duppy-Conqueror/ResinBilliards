@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_brown_striped_resin_block_labelled": {
+      "conditions": {
+        "items": [
+          {
+            "items": "resinbilliards:brown_striped_resin_block_labelled"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "resinbilliards:brown_striped_resin_block_from_brown_striped_resin_block_labelled_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_brown_striped_resin_block_labelled"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "resinbilliards:brown_striped_resin_block_from_brown_striped_resin_block_labelled_stonecutting"
+    ]
+  }
+}

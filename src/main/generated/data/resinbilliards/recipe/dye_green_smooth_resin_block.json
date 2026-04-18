@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "smooth_resin_block",
+  "ingredients": [
+    "minecraft:green_dye",
+    [
+      "resinbilliards:white_smooth_resin_block",
+      "resinbilliards:orange_smooth_resin_block",
+      "resinbilliards:magenta_smooth_resin_block",
+      "resinbilliards:light_blue_smooth_resin_block",
+      "resinbilliards:yellow_smooth_resin_block",
+      "resinbilliards:lime_smooth_resin_block",
+      "resinbilliards:pink_smooth_resin_block",
+      "resinbilliards:gray_smooth_resin_block",
+      "resinbilliards:light_gray_smooth_resin_block",
+      "resinbilliards:cyan_smooth_resin_block",
+      "resinbilliards:purple_smooth_resin_block",
+      "resinbilliards:blue_smooth_resin_block",
+      "resinbilliards:brown_smooth_resin_block",
+      "resinbilliards:red_smooth_resin_block",
+      "resinbilliards:black_smooth_resin_block"
+    ]
+  ],
+  "result": {
+    "id": "resinbilliards:green_smooth_resin_block"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gold_smooth_resin_block_labelled": {
+      "conditions": {
+        "items": [
+          {
+            "items": "resinbilliards:gold_smooth_resin_block_labelled"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "resinbilliards:golden_smooth_resin_block_from_gold_smooth_resin_block_labelled_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gold_smooth_resin_block_labelled"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "resinbilliards:golden_smooth_resin_block_from_gold_smooth_resin_block_labelled_stonecutting"
+    ]
+  }
+}

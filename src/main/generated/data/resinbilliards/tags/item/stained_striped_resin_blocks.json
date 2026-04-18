@@ -1,0 +1,20 @@
+{
+  "values": [
+    "resinbilliards:white_striped_resin_block",
+    "resinbilliards:orange_striped_resin_block",
+    "resinbilliards:magenta_striped_resin_block",
+    "resinbilliards:light_blue_striped_resin_block",
+    "resinbilliards:yellow_striped_resin_block",
+    "resinbilliards:lime_striped_resin_block",
+    "resinbilliards:pink_striped_resin_block",
+    "resinbilliards:gray_striped_resin_block",
+    "resinbilliards:light_gray_striped_resin_block",
+    "resinbilliards:cyan_striped_resin_block",
+    "resinbilliards:purple_striped_resin_block",
+    "resinbilliards:blue_striped_resin_block",
+    "resinbilliards:brown_striped_resin_block",
+    "resinbilliards:green_striped_resin_block",
+    "resinbilliards:red_striped_resin_block",
+    "resinbilliards:black_striped_resin_block"
+  ]
+}

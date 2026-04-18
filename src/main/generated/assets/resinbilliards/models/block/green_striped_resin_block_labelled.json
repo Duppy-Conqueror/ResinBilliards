@@ -1,0 +1,7 @@
+{
+  "parent": "resinbilliards:block/template_stained_striped_resin_block_labelled",
+  "textures": {
+    "label": "resinbilliards:block/label_14",
+    "side": "resinbilliards:block/green_smooth_resin_block"
+  }
+}
