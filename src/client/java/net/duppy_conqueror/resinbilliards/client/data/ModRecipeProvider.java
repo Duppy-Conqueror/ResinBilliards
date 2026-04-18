@@ -35,16 +35,16 @@ public class ModRecipeProvider extends RecipeProvider {
             .save(this.output);
 
         ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor -> {
-            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor), ModItems.STAINED_SMOOTH_RESIN_BLOCKS_LABELLED.pick(dyeColor));
-            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor), ModItems.STAINED_STRIPED_RESIN_BLOCKS.pick(dyeColor));
-            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor), ModItems.STAINED_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor));
-            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_STRIPED_RESIN_BLOCKS.pick(dyeColor), ModItems.STAINED_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor));
+            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_SMOOTH_RESIN_BLOCKS_LABELLED.pick(dyeColor), ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor));
+            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_STRIPED_RESIN_BLOCKS.pick(dyeColor), ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor));
+            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor), ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor));
+            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor), ModItems.STAINED_STRIPED_RESIN_BLOCKS.pick(dyeColor));
         });
 
-        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED);
-        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK, ModItems.GOLDEN_STRIPED_RESIN_BLOCK);
-        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK, ModItems.GOLDEN_STRIPED_RESIN_BLOCK_LABELLED);
-        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_STRIPED_RESIN_BLOCK, ModItems.GOLDEN_STRIPED_RESIN_BLOCK_LABELLED);
+        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK);
+        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_STRIPED_RESIN_BLOCK, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK);
+        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_STRIPED_RESIN_BLOCK_LABELLED, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK);
+        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_STRIPED_RESIN_BLOCK_LABELLED, ModItems.GOLDEN_STRIPED_RESIN_BLOCK);
     }
 
     public static class ModRecipeProviderRunner extends FabricRecipeProvider {

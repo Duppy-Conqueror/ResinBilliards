@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "resinbilliards:yellow_smooth_resin_block",
+  "result": {
+    "id": "resinbilliards:yellow_striped_resin_block_labelled"
+  }
+}
