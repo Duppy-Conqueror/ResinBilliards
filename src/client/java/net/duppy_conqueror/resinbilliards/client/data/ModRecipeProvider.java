@@ -8,13 +8,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
 public class ModRecipeProvider extends RecipeProvider {
     protected ModRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
@@ -25,7 +24,7 @@ public class ModRecipeProvider extends RecipeProvider {
     public void buildRecipes() {
         final List<Item> dyes = Items.DYE.asList();
         this.smeltingResultFromBase(ModItems.SMOOTH_RESIN_BLOCK, Items.RESIN_BLOCK);
-        this.colorItemWithDye(dyes, ModItems.STAINED_SMOOTH_RESIN_BLOCKS.asList(), "smooth_resin_block", RecipeCategory.BUILDING_BLOCKS);
+        this.colorItemWithDye(dyes, Stream.concat(ModItems.STAINED_SMOOTH_RESIN_BLOCKS.asList().stream(), Stream.of(ModItems.SMOOTH_RESIN_BLOCK)).toList(), "smooth_resin_block", RecipeCategory.BUILDING_BLOCKS);
         this.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK)
             .define('#', Items.GOLD_NUGGET)
             .define('X', ModItems.SMOOTH_RESIN_BLOCK)
