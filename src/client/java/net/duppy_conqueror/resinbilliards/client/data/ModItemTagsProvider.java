@@ -1,0 +1,40 @@
+package net.duppy_conqueror.resinbilliards.client.data;
+
+import net.duppy_conqueror.resinbilliards.tags.ModBlockItemTags;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.tags.BlockItemTagAppender;
+import net.minecraft.data.tags.BlockItemTagsProvider;
+import net.minecraft.references.BlockItemId;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+
+import java.util.concurrent.CompletableFuture;
+
+public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
+    public ModItemTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
+        super(output, registryLookupFuture);
+    }
+
+    protected BlockItemTagAppender<Item> tag(final TagKey<Item> tag) {
+        return new BlockItemTagAppender<>(super.tag(tag)) {
+            @Override
+            protected ResourceKey<Item> convertElement(final BlockItemId element) {
+                return element.item();
+            }
+        };
+    }
+
+    @Override
+    protected void addTags(HolderLookup.Provider provider) {
+        new ModBlockItemTagsProvider(tagId -> BlockItemTagsProvider.wrapForItems(this.tag(tagId.item()))).run();
+        this.tag(ItemTags.SULFUR_CUBE_ARCHETYPE_FAST_FLAT)
+            .addTag(ModBlockItemTags.SMOOTH_RESIN_BLOCKS.item())
+            .addTag(ModBlockItemTags.SMOOTH_RESIN_BLOCKS_LABELLED.item())
+            .addTag(ModBlockItemTags.STRIPED_RESIN_BLOCKS.item())
+            .addTag(ModBlockItemTags.STRIPED_RESIN_BLOCKS_LABELLED.item());
+    }
+}
