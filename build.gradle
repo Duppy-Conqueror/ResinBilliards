@@ -24,6 +24,7 @@ loom {
 		}
 	}
 
+	accessWidenerPath = file("src/main/resources/resinbilliards.classtweaker")
 }
 
 fabricApi {
