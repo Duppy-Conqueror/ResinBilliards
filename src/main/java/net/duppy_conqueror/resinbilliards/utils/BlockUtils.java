@@ -16,7 +16,7 @@ public class BlockUtils {
             return RotatedPillarBlock::new;
         }
         return (properties) -> {
-            final Block ret = new Block(properties);
+            final Block ret = new RotatedPillarBlock(properties);
             ret.registerDefaultState(ret.defaultBlockState().setValue(RotatedPillarBlock.AXIS, defaultAxis));
             return ret;
         };
