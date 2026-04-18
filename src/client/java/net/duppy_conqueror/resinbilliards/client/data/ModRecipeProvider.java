@@ -1,0 +1,65 @@
+package net.duppy_conqueror.resinbilliards.client.data;
+
+import net.duppy_conqueror.resinbilliards.item.ModItems;
+import net.duppy_conqueror.resinbilliards.utils.ColorUtils;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+
+public class ModRecipeProvider extends RecipeProvider {
+    protected ModRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
+        super(registries, output);
+    }
+
+    @Override
+    public void buildRecipes() {
+        final List<Item> dyes = Items.DYE.asList();
+        this.smeltingResultFromBase(ModItems.SMOOTH_RESIN_BLOCK, Items.RESIN_BLOCK);
+        this.colorItemWithDye(dyes, ModItems.STAINED_SMOOTH_RESIN_BLOCKS.asList(), "smooth_resin_block", RecipeCategory.BUILDING_BLOCKS);
+        this.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK)
+            .define('#', Items.GOLD_NUGGET)
+            .define('X', ModItems.SMOOTH_RESIN_BLOCK)
+            .pattern("###")
+            .pattern("#X#")
+            .pattern("###")
+            .unlockedBy(getHasName(Items.GOLD_NUGGET), this.has(Items.GOLD_NUGGET))
+            .save(this.output);
+
+        ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor -> {
+            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor), ModItems.STAINED_SMOOTH_RESIN_BLOCKS_LABELLED.pick(dyeColor));
+            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor), ModItems.STAINED_STRIPED_RESIN_BLOCKS.pick(dyeColor));
+            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor), ModItems.STAINED_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor));
+            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_STRIPED_RESIN_BLOCKS.pick(dyeColor), ModItems.STAINED_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor));
+        });
+
+        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED);
+        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK, ModItems.GOLDEN_STRIPED_RESIN_BLOCK);
+        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK, ModItems.GOLDEN_STRIPED_RESIN_BLOCK_LABELLED);
+        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_STRIPED_RESIN_BLOCK, ModItems.GOLDEN_STRIPED_RESIN_BLOCK_LABELLED);
+    }
+
+    public static class ModRecipeProviderRunner extends FabricRecipeProvider {
+        public ModRecipeProviderRunner(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+            super(output, registriesFuture);
+        }
+
+        @Override
+        public String getName() {
+            return "ResinBilliards Mod Recipes";
+        }
+
+        protected RecipeProvider createRecipeProvider(final HolderLookup.Provider registries, final RecipeOutput output) {
+            return new ModRecipeProvider(registries, output);
+        }
+    }
+}
