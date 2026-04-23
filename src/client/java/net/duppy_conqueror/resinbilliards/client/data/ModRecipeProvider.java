@@ -8,8 +8,10 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -35,16 +37,32 @@ public class ModRecipeProvider extends RecipeProvider {
             .save(this.output);
 
         ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor -> {
+            // Smooth => Smooth Labelled
             this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_SMOOTH_RESIN_BLOCKS_LABELLED.pick(dyeColor), ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor));
-            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_STRIPED_RESIN_BLOCKS.pick(dyeColor), ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor));
-            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor), ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor));
-            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor), ModItems.STAINED_STRIPED_RESIN_BLOCKS.pick(dyeColor));
+
+            if (dyeColor != DyeColor.WHITE) {
+                // Smooth => Striped
+                this.stripedResinBlock(ModItems.WHITE_STRIPED_RESIN_BLOCKS.pick(dyeColor), ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor), dyeColor);
+
+                // Striped => Striped Labelled
+                this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.WHITE_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor), ModItems.WHITE_STRIPED_RESIN_BLOCKS.pick(dyeColor));
+            }
         });
 
         this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK);
-        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_STRIPED_RESIN_BLOCK, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK);
-        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_STRIPED_RESIN_BLOCK_LABELLED, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK);
-        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_STRIPED_RESIN_BLOCK_LABELLED, ModItems.GOLDEN_STRIPED_RESIN_BLOCK);
+        this.stripedResinBlock(ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK, ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK, DyeColor.WHITE);
+        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED, ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK);
+    }
+
+    private void stripedResinBlock(final ItemLike result, final ItemLike base, final DyeColor dyeColor) {
+        this.shaped(RecipeCategory.BUILDING_BLOCKS, result)
+            .define('#', Items.DYE.pick(dyeColor))
+            .define('X', base)
+            .pattern("#")
+            .pattern("X")
+            .pattern("#")
+            .unlockedBy(getHasName(base), this.has(base))
+            .save(this.output);
     }
 
     public static class ModRecipeProviderRunner extends FabricRecipeProvider {
