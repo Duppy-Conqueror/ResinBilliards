@@ -30,6 +30,12 @@ public class ModBlockItemTagsProvider extends BlockItemTagsProvider {
             .add(ModBlockItemIds.WHITE_STRIPED_GOLDEN_RESIN_BLOCK);
         this.tag(ModBlockItemTags.STRIPED_RESIN_BLOCKS_LABELLED)
             .addTag(ModBlockItemTags.STAINED_STRIPED_RESIN_BLOCKS_LABELLED)
-            .add(ModBlockItemIds.GOLDEN_STRIPED_RESIN_BLOCK_LABELLED);
+            .add(ModBlockItemIds.WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED);
+
+        this.tag(ModBlockItemTags.STAINED_RESIN_BLOCKS)
+            .addTag(ModBlockItemTags.STAINED_SMOOTH_RESIN_BLOCKS)
+            .addTag(ModBlockItemTags.STAINED_SMOOTH_RESIN_BLOCKS_LABELLED)
+            .addTag(ModBlockItemTags.STAINED_STRIPED_RESIN_BLOCKS)
+            .addTag(ModBlockItemTags.STAINED_STRIPED_RESIN_BLOCKS_LABELLED);
     }
 }
