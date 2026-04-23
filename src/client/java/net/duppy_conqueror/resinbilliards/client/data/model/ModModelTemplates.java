@@ -18,7 +18,7 @@ public class ModModelTemplates {
 
     static {
         STAINED_SMOOTH_RESIN_BLOCK_LABELLED = create("template_stained_smooth_resin_block_labelled", TextureSlot.ALL, ModTextureSlots.LABEL);
-        STAINED_STRIPED_RESIN_BLOCK = create("template_stained_striped_resin_block", TextureSlot.SIDE);
-        STAINED_STRIPED_RESIN_BLOCK_LABELLED = create("template_stained_striped_resin_block_labelled", TextureSlot.SIDE, ModTextureSlots.LABEL);
+        STAINED_STRIPED_RESIN_BLOCK = create("template_stained_striped_resin_block", TextureSlot.SIDE, ModTextureSlots.STRIPE);
+        STAINED_STRIPED_RESIN_BLOCK_LABELLED = create("template_stained_striped_resin_block_labelled", TextureSlot.SIDE, ModTextureSlots.STRIPE, ModTextureSlots.LABEL);
     }
 }
