@@ -15,6 +15,7 @@ import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColorCollection;
 
@@ -41,23 +42,38 @@ public class ModModelProvider extends FabricModelProvider {
         generateSmoothResinBlocksLabelled(generators, ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED, ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK, ModMaterials.LABEL_BEE);
 
         // Striped
-        ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor ->
-            generateStripedResinBlocks(generators,
-                ModBlocks.STAINED_STRIPED_RESIN_BLOCKS.pick(dyeColor),
-                ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor)
-            )
+        ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor -> {
+            if (dyeColor != DyeColor.WHITE) {
+                generateStripedResinBlocks(generators,
+                    ModBlocks.WHITE_STRIPED_RESIN_BLOCKS.pick(dyeColor),
+                    ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor),
+                    ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.white()
+                );
+            }
+        });
+        generateStripedResinBlocks(generators,
+            ModBlocks.WHITE_STRIPED_GOLDEN_RESIN_BLOCK,
+            ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK,
+            ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.white()
         );
-        generateStripedResinBlocks(generators, ModBlocks.GOLDEN_STRIPED_RESIN_BLOCK, ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK);
 
         // Striped Labelled
-        ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor ->
-            generateStripedResinBlocksLabelled(generators,
-                ModBlocks.STAINED_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor),
-                ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor),
-                STRIPED_LABELS.pick(dyeColor)
-            )
+        ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor -> {
+            if (dyeColor != DyeColor.WHITE) {
+                generateStripedResinBlocksLabelled(generators,
+                    ModBlocks.WHITE_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor),
+                    ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor),
+                    ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.white(),
+                    STRIPED_LABELS.pick(dyeColor)
+                );
+            }
+        });
+        generateStripedResinBlocksLabelled(generators,
+            ModBlocks.WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED,
+            ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK,
+            ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.white(),
+            ModMaterials.LABEL_SNOUT
         );
-        generateStripedResinBlocksLabelled(generators, ModBlocks.GOLDEN_STRIPED_RESIN_BLOCK_LABELLED, ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK, ModMaterials.LABEL_SNOUT);
     }
 
     @Override
@@ -76,9 +92,12 @@ public class ModModelProvider extends FabricModelProvider {
         );
     }
 
-    private void generateStripedResinBlocks(BlockModelGenerators generators, final Block block, final Block sideTextureBlock) {
+    private void generateStripedResinBlocks(BlockModelGenerators generators, final Block block, final Block sideTextureBlock, final Block stripeTextureBlock) {
         final Material sideTexture = TextureMapping.getBlockTexture(sideTextureBlock);
-        final TextureMapping textures = new TextureMapping().put(TextureSlot.SIDE, sideTexture);
+        final Material stripeTexture = TextureMapping.getBlockTexture(stripeTextureBlock);
+        final TextureMapping textures = new TextureMapping()
+            .put(TextureSlot.SIDE, sideTexture)
+            .put(ModTextureSlots.STRIPE, stripeTexture);
         final Identifier modelId = ModModelTemplates.STAINED_STRIPED_RESIN_BLOCK.create(block, textures, generators.modelOutput);
         final MultiVariant variant = BlockModelGenerators.plainVariant(modelId);
         generators.blockStateOutput.accept(
@@ -86,17 +105,18 @@ public class ModModelProvider extends FabricModelProvider {
         );
     }
 
-    private void generateStripedResinBlocksLabelled(BlockModelGenerators generators, final Block block, final Block sideTextureBlock, final Material label) {
+    private void generateStripedResinBlocksLabelled(BlockModelGenerators generators, final Block block, final Block sideTextureBlock, final Block stripeTextureBlock, final Material label) {
         final Material sideTexture = TextureMapping.getBlockTexture(sideTextureBlock);
+        final Material stripeTexture = TextureMapping.getBlockTexture(stripeTextureBlock);
         final TextureMapping textures = new TextureMapping()
             .put(TextureSlot.SIDE, sideTexture)
+            .put(ModTextureSlots.STRIPE, stripeTexture)
             .put(ModTextureSlots.LABEL, label);
         final Identifier modelId = ModModelTemplates.STAINED_STRIPED_RESIN_BLOCK_LABELLED.create(block, textures, generators.modelOutput);
         final MultiVariant variant = BlockModelGenerators.plainVariant(modelId);
         generators.blockStateOutput.accept(
             MultiVariantGenerator.dispatch(block, variant).with(BlockModelGenerators.ROTATION_FACING)
         );
-
     }
 
     @Override
