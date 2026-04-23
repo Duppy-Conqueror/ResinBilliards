@@ -3,6 +3,7 @@ package net.duppy_conqueror.resinbilliards.item;
 import net.duppy_conqueror.resinbilliards.ResinBilliards;
 import net.duppy_conqueror.resinbilliards.block.ModBlocks;
 import net.duppy_conqueror.resinbilliards.utils.ColorUtils;
+import net.duppy_conqueror.resinbilliards.utils.FunctionUtils;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -11,6 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 
 import static net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters;
@@ -43,11 +45,11 @@ public class ModCreativeModeTabs {
         ColorUtils.GAMEPLAY_COLOR_ORDER.forEach((dyeColor -> output.accept(ModItems.STAINED_SMOOTH_RESIN_BLOCKS_LABELLED.pick(dyeColor))));
         output.accept(ModItems.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED);
 
-        ColorUtils.GAMEPLAY_COLOR_ORDER.forEach((dyeColor -> output.accept(ModItems.STAINED_STRIPED_RESIN_BLOCKS.pick(dyeColor))));
-        output.accept(ModItems.GOLDEN_STRIPED_RESIN_BLOCK);
+        ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(FunctionUtils.consumeNonNullOnly(output::accept, ModItems.WHITE_STRIPED_RESIN_BLOCKS::pick));
+        output.accept(ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK);
 
-        ColorUtils.GAMEPLAY_COLOR_ORDER.forEach((dyeColor -> output.accept(ModItems.STAINED_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor))));
-        output.accept(ModItems.GOLDEN_STRIPED_RESIN_BLOCK_LABELLED);
+        ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(FunctionUtils.consumeNonNullOnly(output::accept, ModItems.WHITE_STRIPED_RESIN_BLOCKS_LABELLED::pick));
+        output.accept(ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED);
     }
 
     public static void init() {
