@@ -141,7 +141,7 @@ public class ModBlocks {
 
 //        WHITE_STRIPED_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.WHITE));
         WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.LIGHT_GRAY));
-        WHITE_STRIPED_GRAY_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPPED_GRAY_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.GRAY));
+        WHITE_STRIPED_GRAY_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_GRAY_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.GRAY));
         WHITE_STRIPED_BLACK_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_BLACK_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.BLACK));
         WHITE_STRIPED_BROWN_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_BROWN_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.BROWN));
         WHITE_STRIPED_RED_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_RED_RESIN_BLOCK, BlockUtils.rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.BROWN));

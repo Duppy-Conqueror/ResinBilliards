@@ -52,7 +52,7 @@ public class ModBlockItemIds {
 
     // White-striped Resin Blocks
     public static final BlockItemId WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK = create("white_striped_light_gray_resin_block");
-    public static final BlockItemId WHITE_STRIPPED_GRAY_RESIN_BLOCK = create("white_striped_gray_resin_block");
+    public static final BlockItemId WHITE_STRIPED_GRAY_RESIN_BLOCK = create("white_striped_gray_resin_block");
     public static final BlockItemId WHITE_STRIPED_BLACK_RESIN_BLOCK = create("white_striped_black_resin_block");
     public static final BlockItemId WHITE_STRIPED_BROWN_RESIN_BLOCK = create("white_striped_brown_resin_block");
     public static final BlockItemId WHITE_STRIPED_RED_RESIN_BLOCK = create("white_striped_red_resin_block");
@@ -108,7 +108,7 @@ public class ModBlockItemIds {
         );
 
         WHITE_STRIPED_RESIN_BLOCKS = ColorUtils.createColorCollection(
-            null, WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK, WHITE_STRIPPED_GRAY_RESIN_BLOCK, WHITE_STRIPED_BLACK_RESIN_BLOCK,
+            null, WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK, WHITE_STRIPED_GRAY_RESIN_BLOCK, WHITE_STRIPED_BLACK_RESIN_BLOCK,
             WHITE_STRIPED_BROWN_RESIN_BLOCK, WHITE_STRIPED_RED_RESIN_BLOCK, WHITE_STRIPED_ORANGE_RESIN_BLOCK, WHITE_STRIPED_YELLOW_RESIN_BLOCK,
             WHITE_STRIPED_LIME_RESIN_BLOCK, WHITE_STRIPED_GREEN_RESIN_BLOCK, WHITE_STRIPED_CYAN_RESIN_BLOCK, WHITE_STRIPED_LIGHT_BLUE_RESIN_BLOCK,
             WHITE_STRIPED_BLUE_RESIN_BLOCK, WHITE_STRIPED_PURPLE_RESIN_BLOCK, WHITE_STRIPED_MAGENTA_RESIN_BLOCK, WHITE_STRIPED_PINK_RESIN_BLOCK
