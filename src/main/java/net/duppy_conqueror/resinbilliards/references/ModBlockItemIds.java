@@ -48,7 +48,7 @@ public class ModBlockItemIds {
     public static final BlockItemId PURPLE_SMOOTH_RESIN_BLOCK_LABELLED = create("purple_smooth_resin_block_labelled");
     public static final BlockItemId MAGENTA_SMOOTH_RESIN_BLOCK_LABELLED = create("magenta_smooth_resin_block_labelled");
     public static final BlockItemId PINK_SMOOTH_RESIN_BLOCK_LABELLED = create("pink_smooth_resin_block_labelled");
-    public static final BlockItemId GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED = create("gold_smooth_resin_block_labelled");
+    public static final BlockItemId GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED = create("golden_smooth_resin_block_labelled");
 
     // White-striped Resin Blocks
     public static final BlockItemId WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK = create("white_striped_light_gray_resin_block");
