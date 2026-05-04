@@ -1,8 +1,12 @@
 package net.duppy_conqueror.resinbilliards.item;
 
 import net.duppy_conqueror.resinbilliards.block.ModBlocks;
+import net.duppy_conqueror.resinbilliards.component.ModDataComponents;
+import net.duppy_conqueror.resinbilliards.item.component.RackContents;
 import net.duppy_conqueror.resinbilliards.references.ModBlockItemIds;
+import net.duppy_conqueror.resinbilliards.references.ModItemIds;
 import net.duppy_conqueror.resinbilliards.utils.ColorUtils;
+import net.duppy_conqueror.resinbilliards.utils.RackContentsUtils;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.references.BlockItemId;
@@ -94,6 +98,11 @@ public class ModItems {
     public static final ColorCollection<Item> STAINED_SMOOTH_RESIN_BLOCKS_LABELLED;
     public static final ColorCollection<Item> WHITE_STRIPED_RESIN_BLOCKS;
     public static final ColorCollection<Item> WHITE_STRIPED_RESIN_BLOCKS_LABELLED;
+
+    public static final Item SMALL_TRIANGULAR_RACK;
+    public static final Item MEDIUM_TRIANGULAR_RACK;
+    public static final Item LARGE_TRIANGULAR_RACK;
+    public static final Item DIAMOND_SHAPED_RACK;
 
     static {
         SMOOTH_RESIN_BLOCK = registerBlockItem(ModBlockItemIds.SMOOTH_RESIN_BLOCK, ModBlocks.SMOOTH_RESIN_BLOCK);
@@ -194,6 +203,23 @@ public class ModItems {
             WHITE_STRIPED_BROWN_RESIN_BLOCK_LABELLED, WHITE_STRIPED_RED_RESIN_BLOCK_LABELLED, WHITE_STRIPED_ORANGE_RESIN_BLOCK_LABELLED, WHITE_STRIPED_YELLOW_RESIN_BLOCK_LABELLED,
             WHITE_STRIPED_LIME_RESIN_BLOCK_LABELLED, WHITE_STRIPED_GREEN_RESIN_BLOCK_LABELLED, WHITE_STRIPED_CYAN_RESIN_BLOCK_LABELLED, WHITE_STRIPED_LIGHT_BLUE_RESIN_BLOCK_LABELLED,
             WHITE_STRIPED_BLUE_RESIN_BLOCK_LABELLED, WHITE_STRIPED_PURPLE_RESIN_BLOCK_LABELLED, WHITE_STRIPED_MAGENTA_RESIN_BLOCK_LABELLED, WHITE_STRIPED_PINK_RESIN_BLOCK_LABELLED
+        );
+
+        SMALL_TRIANGULAR_RACK = registerItem(ModItemIds.SMALL_TRIANGULAR_RACK, RackItem::new,
+            new Properties().stacksTo(1)
+                .component(ModDataComponents.RACK_CONTENTS, new RackContents(RackContentsUtils.TRIANGULAR_6))
+        );
+        MEDIUM_TRIANGULAR_RACK = registerItem(ModItemIds.MEDIUM_TRIANGULAR_RACK, RackItem::new,
+            new Properties().stacksTo(1)
+                .component(ModDataComponents.RACK_CONTENTS, new RackContents(RackContentsUtils.TRIANGULAR_10))
+        );
+        LARGE_TRIANGULAR_RACK = registerItem(ModItemIds.LARGE_TRIANGULAR_RACK, RackItem::new,
+            new Properties().stacksTo(1)
+                .component(ModDataComponents.RACK_CONTENTS, new RackContents(RackContentsUtils.TRIANGULAR_15))
+        );
+        DIAMOND_SHAPED_RACK = registerItem(ModItemIds.DIAMOND_SHAPED_RACK, RackItem::new,
+            new Properties().stacksTo(1)
+                .component(ModDataComponents.RACK_CONTENTS, new RackContents(RackContentsUtils.DIAMOND_9))
         );
     }
 
