@@ -38,20 +38,20 @@ public class ModRecipeProvider extends RecipeProvider {
 
         ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor -> {
             // Smooth => Smooth Labelled
-            this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.STAINED_SMOOTH_RESIN_BLOCKS_LABELLED.pick(dyeColor), ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor));
+            this.labelledResinBlock(ModItems.STAINED_SMOOTH_RESIN_BLOCKS_LABELLED.pick(dyeColor), ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor));
 
             if (dyeColor != DyeColor.WHITE) {
                 // Smooth => Striped
                 this.stripedResinBlock(ModItems.WHITE_STRIPED_RESIN_BLOCKS.pick(dyeColor), ModItems.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor), dyeColor);
 
                 // Striped => Striped Labelled
-                this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.WHITE_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor), ModItems.WHITE_STRIPED_RESIN_BLOCKS.pick(dyeColor));
+                this.labelledResinBlock(ModItems.WHITE_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor), ModItems.WHITE_STRIPED_RESIN_BLOCKS.pick(dyeColor));
             }
         });
 
-        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK);
+        this.labelledResinBlock(ModItems.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK);
         this.stripedResinBlock(ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK, ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK, DyeColor.WHITE);
-        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED, ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK);
+        this.labelledResinBlock(ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED, ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK);
     }
 
     private void stripedResinBlock(final ItemLike result, final ItemLike base, final DyeColor dyeColor) {
@@ -62,6 +62,13 @@ public class ModRecipeProvider extends RecipeProvider {
             .pattern("X")
             .pattern("#")
             .unlockedBy(getHasName(base), this.has(base))
+            .save(this.output);
+    }
+
+    private void labelledResinBlock(final ItemLike result, final ItemLike base) {
+        this.shapeless(RecipeCategory.BUILDING_BLOCKS, result)
+            .requires(base).requires(Items.NAME_TAG)
+            .unlockedBy(getHasName(Items.NAME_TAG), this.has(Items.NAME_TAG))
             .save(this.output);
     }
 
