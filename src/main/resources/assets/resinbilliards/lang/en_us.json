@@ -71,5 +71,24 @@
   "block.resinbilliards.white_striped_purple_resin_block_labelled": "White-striped Purple Resin Block, Labelled",
   "block.resinbilliards.white_striped_magenta_resin_block_labelled": "White-striped Magenta Resin Block, Labelled",
   "block.resinbilliards.white_striped_pink_resin_block_labelled": "White-striped Pink Resin Block, Labelled",
-  "block.resinbilliards.white_striped_golden_resin_block_labelled": "White-striped Golden Resin Block, Labelled"
+  "block.resinbilliards.white_striped_golden_resin_block_labelled": "White-striped Golden Resin Block, Labelled",
+
+  "item.resinbilliards.small_triangular_rack": "Small Triangular Rack",
+  "item.resinbilliards.medium_triangular_rack": "Medium Triangular Rack",
+  "item.resinbilliards.large_triangular_rack":  "Large Triangular Rack",
+  "item.resinbilliards.diamond_shaped_rack": "Diamond Shaped Rack",
+
+  "item.resinbilliards.special.snooker_six_red_rack": "Six-red Snooker Rack",
+  "item.resinbilliards.special.snooker_ten_red_rack": "Ten-red Snooker Rack",
+  "item.resinbilliards.special.snooker_fifteen_red_rack": "Fifteen-red Snooker Rack",
+  "item.resinbilliards.special.english_eight_ball_pool_rack": "English Eight-ball Pool Rack",
+  "item.resinbilliards.special.american_eight_ball_pool_rack": "American Eight-ball Pool Rack",
+  "item.resinbilliards.special.nine_ball_pool_rack": "Nine-ball Pool Rack",
+  "item.resinbilliards.special.ten_ball_pool_rack": "Ten-ball Pool Rack",
+
+  "item.resinbilliards.rack.full": "Full",
+  "item.resinbilliards.rack.empty": "Empty",
+  "item.resinbilliards.rack.empty.description": "Holds up to %d sulfur cubes",
+  "item.resinbilliards.rack.tooltip.insert": "§oRight-click§r the rack with a §6bucket§r §6of§r §6sulfur§r §6cube§r to §ainsert§r it into the rack",
+  "item.resinbilliards.rack.tooltip.extract": "§oRight-click§r the rack with a §6bucket§r to §cextract§r the last-inserted sulfur cube"
 }
