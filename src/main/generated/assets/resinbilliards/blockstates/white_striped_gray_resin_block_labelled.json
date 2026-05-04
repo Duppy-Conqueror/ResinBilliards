@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "resinbilliards:block/white_striped_gray_resin_block_labelled",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "resinbilliards:block/white_striped_gray_resin_block_labelled",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "resinbilliards:block/white_striped_gray_resin_block_labelled"
+    },
+    "facing=south": {
+      "model": "resinbilliards:block/white_striped_gray_resin_block_labelled",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "resinbilliards:block/white_striped_gray_resin_block_labelled",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "resinbilliards:block/white_striped_gray_resin_block_labelled",
+      "y": 270
+    }
+  }
+}

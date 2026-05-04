@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "resinbilliards:white_striped_brown_resin_block",
+    "minecraft:name_tag"
+  ],
+  "result": {
+    "id": "resinbilliards:white_striped_brown_resin_block_labelled"
+  }
+}

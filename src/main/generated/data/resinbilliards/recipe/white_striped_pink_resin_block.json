@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "minecraft:pink_dye",
+    "X": "resinbilliards:pink_smooth_resin_block"
+  },
+  "pattern": [
+    "#",
+    "X",
+    "#"
+  ],
+  "result": {
+    "id": "resinbilliards:white_striped_pink_resin_block"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "resinbilliards:block/white_striped_light_gray_resin_block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "resinbilliards:block/white_striped_light_gray_resin_block"
+    },
+    "axis=z": {
+      "model": "resinbilliards:block/white_striped_light_gray_resin_block",
+      "x": 90
+    }
+  }
+}

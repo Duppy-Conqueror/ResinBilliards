@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "resinbilliards:item/small_triangular_rack"
+  }
+}

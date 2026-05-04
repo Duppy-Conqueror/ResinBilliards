@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "resinbilliards:green_smooth_resin_block",
-  "result": {
-    "id": "resinbilliards:green_smooth_resin_block_labelled"
-  }
-}

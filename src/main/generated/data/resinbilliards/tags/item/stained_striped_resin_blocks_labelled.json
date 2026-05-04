@@ -1,20 +1,19 @@
 {
   "values": [
-    "resinbilliards:white_striped_resin_block_labelled",
-    "resinbilliards:orange_striped_resin_block_labelled",
-    "resinbilliards:magenta_striped_resin_block_labelled",
-    "resinbilliards:light_blue_striped_resin_block_labelled",
-    "resinbilliards:yellow_striped_resin_block_labelled",
-    "resinbilliards:lime_striped_resin_block_labelled",
-    "resinbilliards:pink_striped_resin_block_labelled",
-    "resinbilliards:gray_striped_resin_block_labelled",
-    "resinbilliards:light_gray_striped_resin_block_labelled",
-    "resinbilliards:cyan_striped_resin_block_labelled",
-    "resinbilliards:purple_striped_resin_block_labelled",
-    "resinbilliards:blue_striped_resin_block_labelled",
-    "resinbilliards:brown_striped_resin_block_labelled",
-    "resinbilliards:green_striped_resin_block_labelled",
-    "resinbilliards:red_striped_resin_block_labelled",
-    "resinbilliards:black_striped_resin_block_labelled"
+    "resinbilliards:white_striped_orange_resin_block_labelled",
+    "resinbilliards:white_striped_magenta_resin_block_labelled",
+    "resinbilliards:white_striped_light_blue_resin_block_labelled",
+    "resinbilliards:white_striped_yellow_resin_block_labelled",
+    "resinbilliards:white_striped_lime_resin_block_labelled",
+    "resinbilliards:white_striped_pink_resin_block_labelled",
+    "resinbilliards:white_striped_gray_resin_block_labelled",
+    "resinbilliards:white_striped_light_gray_resin_block_labelled",
+    "resinbilliards:white_striped_cyan_resin_block_labelled",
+    "resinbilliards:white_striped_purple_resin_block_labelled",
+    "resinbilliards:white_striped_blue_resin_block_labelled",
+    "resinbilliards:white_striped_brown_resin_block_labelled",
+    "resinbilliards:white_striped_green_resin_block_labelled",
+    "resinbilliards:white_striped_red_resin_block_labelled",
+    "resinbilliards:white_striped_black_resin_block_labelled"
   ]
 }

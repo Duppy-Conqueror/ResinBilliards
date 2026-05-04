@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "resinbilliards:item/diamond_shaped_rack"
+  }
+}
