@@ -9,10 +9,12 @@ import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColorCollection;
 
 import java.util.function.BiFunction;
+import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 public class ModItems {
@@ -220,5 +222,22 @@ public class ModItems {
         final BlockItem blockItem = itemFactory.apply(block, itemProperties.setId(itemResourceKey).useBlockDescriptionPrefix());
         blockItem.registerBlocks(Item.BY_BLOCK, blockItem);
         return Registry.register(BuiltInRegistries.ITEM, itemResourceKey, blockItem);
+    }
+
+    private static Item registerItem(final ResourceKey<Item> id, final Properties properties) {
+        return registerItem(id, Item::new, properties);
+    }
+
+    private static Item registerItem(final ResourceKey<Item> id) {
+        return registerItem(id, Item::new, new Properties());
+    }
+
+    private static Item registerItem(final ResourceKey<Item> id, final Function<Properties, Item> itemFactory) {
+        return registerItem(id, itemFactory, new Properties());
+    }
+
+    private static Item registerItem(final ResourceKey<Item> id, final Function<Properties, Item> itemFactory, final Properties properties) {
+        Item item = itemFactory.apply(properties.setId(id));
+        return Registry.register(BuiltInRegistries.ITEM, id, item);
     }
 }
