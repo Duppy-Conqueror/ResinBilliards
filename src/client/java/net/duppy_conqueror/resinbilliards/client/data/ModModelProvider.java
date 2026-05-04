@@ -4,6 +4,7 @@ import net.duppy_conqueror.resinbilliards.block.ModBlocks;
 import net.duppy_conqueror.resinbilliards.client.data.model.ModMaterials;
 import net.duppy_conqueror.resinbilliards.client.data.model.ModModelTemplates;
 import net.duppy_conqueror.resinbilliards.client.data.model.ModTextureSlots;
+import net.duppy_conqueror.resinbilliards.item.ModItems;
 import net.duppy_conqueror.resinbilliards.utils.ColorUtils;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -11,6 +12,7 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -78,7 +80,10 @@ public class ModModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators generators) {
-
+        generators.generateFlatItem(ModItems.SMALL_TRIANGULAR_RACK, ModelTemplates.FLAT_ITEM);
+        generators.generateFlatItem(ModItems.MEDIUM_TRIANGULAR_RACK, ModelTemplates.FLAT_ITEM);
+        generators.generateFlatItem(ModItems.LARGE_TRIANGULAR_RACK, ModelTemplates.FLAT_ITEM);
+        generators.generateFlatItem(ModItems.DIAMOND_SHAPED_RACK, ModelTemplates.FLAT_ITEM);
     }
 
     private void generateSmoothResinBlocksLabelled(BlockModelGenerators generators, final Block block, final Block baseTextureBlock, final Material label) {
