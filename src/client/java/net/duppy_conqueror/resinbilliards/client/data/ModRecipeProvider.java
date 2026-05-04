@@ -52,6 +52,36 @@ public class ModRecipeProvider extends RecipeProvider {
         this.labelledResinBlock(ModItems.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK);
         this.stripedResinBlock(ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK, ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK, DyeColor.WHITE);
         this.labelledResinBlock(ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED, ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK);
+
+        this.shaped(RecipeCategory.TOOLS, ModItems.SMALL_TRIANGULAR_RACK)
+            .define('#', Items.STICK)
+            .pattern(" #")
+            .pattern("##")
+            .unlockedBy(getHasName(Items.STICK), this.has(Items.STICK))
+            .save(this.output);
+
+        this.shaped(RecipeCategory.TOOLS, ModItems.MEDIUM_TRIANGULAR_RACK)
+            .define('#', Items.STICK)
+            .pattern(" # ")
+            .pattern("###")
+            .unlockedBy(getHasName(Items.STICK), this.has(Items.STICK))
+            .save(this.output);
+
+        this.shaped(RecipeCategory.TOOLS, ModItems.LARGE_TRIANGULAR_RACK)
+            .define('#', Items.STICK)
+            .pattern("  #")
+            .pattern(" ##")
+            .pattern("###")
+            .unlockedBy(getHasName(Items.STICK), this.has(Items.STICK))
+            .save(this.output);
+
+        this.shaped(RecipeCategory.TOOLS, ModItems.DIAMOND_SHAPED_RACK)
+            .define('#', Items.STICK)
+            .pattern(" # ")
+            .pattern("# #")
+            .pattern(" # ")
+            .unlockedBy(getHasName(Items.STICK), this.has(Items.STICK))
+            .save(this.output);
     }
 
     private void stripedResinBlock(final ItemLike result, final ItemLike base, final DyeColor dyeColor) {
