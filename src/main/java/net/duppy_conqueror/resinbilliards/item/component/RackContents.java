@@ -33,7 +33,7 @@ public class RackContents implements TooltipComponent {
     private final List<Entry> entries;
 
     public RackContents(final @NonNull List<Vec3> placementOffsets, final @NonNull List<Entry> entries) {
-        if (placementOffsets.size() < entries().size()) {
+        if (placementOffsets.size() < entries.size()) {
             throw new IllegalArgumentException("Size of placementOffsets must be equal or greater than size of entries");
         }
         this.placementOffsets = placementOffsets;
