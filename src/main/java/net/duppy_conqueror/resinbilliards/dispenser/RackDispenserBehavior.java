@@ -83,7 +83,7 @@ public class RackDispenserBehavior extends DefaultDispenseItemBehavior {
             final RackContents.Entry entry = contents.entries().get(i);
             final Vec3 placementOffset = contents.placementOffsets().get(i);
             final Consumer<SulfurCube> postSpawnConfig = (sulfurCube) -> {
-                final Vec3 spawnPos = spawnCenterPos.getBottomCenter()
+                final Vec3 spawnPos = Vec3.atBottomCenterOf(spawnCenterPos)
                     .relative(facing, placementOffset.x())
                     .relative(facing.getClockWise(), placementOffset.z())
                     .relative(Direction.UP, placementOffset.y());

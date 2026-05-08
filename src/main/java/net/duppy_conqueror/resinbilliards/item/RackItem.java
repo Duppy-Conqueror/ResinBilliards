@@ -141,7 +141,7 @@ public class RackItem extends Item {
             final RackContents.Entry entry = contents.entries().get(i);
             final Vec3 placementOffset = contents.placementOffsets().get(i);
             final Consumer<SulfurCube> postSpawnConfig = (sulfurCube) -> {
-                final Vec3 spawnPos = spawnCenterPos.getBottomCenter()
+                final Vec3 spawnPos = Vec3.atBottomCenterOf(spawnCenterPos)
                     .relative(userFacing, placementOffset.x())
                     .relative(userFacing.getClockWise(), placementOffset.z())
                     .relative(Direction.UP, placementOffset.y());
