@@ -4,6 +4,7 @@ import net.duppy_conqueror.resinbilliards.component.ModDataComponents;
 import net.duppy_conqueror.resinbilliards.inventory.tooltip.RackToolTip;
 import net.duppy_conqueror.resinbilliards.item.component.RackContents;
 import net.duppy_conqueror.resinbilliards.item.component.RackContents.Mutable;
+import net.duppy_conqueror.resinbilliards.utils.RackUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -15,7 +16,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.cubemob.SulfurCube;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
@@ -27,13 +27,9 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
-import java.util.function.Consumer;
 
 public class RackItem extends Item {
     private static final int FULL_BAR_COLOR = ARGB.colorFromFloat(1.0F, 1.0F, 0.33F, 0.33F);
@@ -73,14 +69,14 @@ public class RackItem extends Item {
             }
 
             // Attempt to spawn mobs stored inside the rack
-            final InteractionResult spawnResult = spawnMobs(serverLevel, rackContents, spawnCenterPos, movedUp, userFacing);
-            if (spawnResult == InteractionResult.SUCCESS && player != null) {
+            final boolean spawned = RackUtils.spawnSulfurCubes(serverLevel, spawnCenterPos, userFacing, rackContents, true, movedUp);
+            if (spawned && player != null) {
                 player.awardStat(Stats.ITEM_USED.get(this));
                 if (!player.hasInfiniteMaterials()) {
                     itemStack.set(ModDataComponents.RACK_CONTENTS, rackContents.toEmptied());
                 }
             }
-            return spawnResult;
+            return spawned ? InteractionResult.SUCCESS : InteractionResult.FAIL;
         }
     }
 
@@ -124,62 +120,6 @@ public class RackItem extends Item {
         }
     }
 
-    private static InteractionResult spawnMobs(
-        final ServerLevel level,
-        final RackContents contents,
-        final BlockPos spawnCenterPos,
-        final boolean movedUp,
-        final Direction userFacing
-    ) {
-        if (contents == null) {
-            return InteractionResult.PASS;
-        }
-
-        // A list to keep track of spawned entities
-        final List<Entity> spawned = new ArrayList<>();
-        for (int i = 0; i < contents.size(); ++i) {
-            final RackContents.Entry entry = contents.entries().get(i);
-            final Vec3 placementOffset = contents.placementOffsets().get(i);
-            final Consumer<SulfurCube> postSpawnConfig = (sulfurCube) -> {
-                final Vec3 spawnPos = Vec3.atBottomCenterOf(spawnCenterPos)
-                    .relative(userFacing, placementOffset.x())
-                    .relative(userFacing.getClockWise(), placementOffset.z())
-                    .relative(Direction.UP, placementOffset.y());
-                sulfurCube.setPos(spawnPos);
-                sulfurCube.setYRot(userFacing.getOpposite().toYRot());
-                if (entry.sulfurCubeContent().isPresent()) {
-                    sulfurCube.setComponent(DataComponents.SULFUR_CUBE_CONTENT, entry.sulfurCubeContent().get());
-                }
-                sulfurCube.setComponent(DataComponents.BUCKET_ENTITY_DATA, entry.bucketEntityData());
-                if (entry.customName().isPresent()) {
-                    sulfurCube.setComponent(DataComponents.CUSTOM_NAME, entry.customName().get());
-                }
-            };
-            final Entity maybeSpawned = EntityTypes.SULFUR_CUBE.spawn(
-                level,
-                postSpawnConfig,
-                spawnCenterPos,
-                EntitySpawnReason.RESIN_BILLIARDS_RACK_ITEM_USE,
-                true,
-                movedUp
-            );
-            if (maybeSpawned != null) {
-                spawned.add(maybeSpawned);
-            } else {
-                break;
-            }
-        }
-
-        // If not all entities are spawned, discard the spawned entities and mark as fail
-        // Otherwise, empty the rack content
-        if (spawned.size() != contents.size()) {
-            spawned.forEach(Entity::discard);
-            return InteractionResult.FAIL;
-        } else {
-            return InteractionResult.SUCCESS;
-        }
-    }
-
     @Override
     public boolean isBarVisible(ItemStack self) {
         final RackContents contents = self.getOrDefault(ModDataComponents.RACK_CONTENTS, RackContents.EMPTY);
@@ -213,7 +153,7 @@ public class RackItem extends Item {
             itemEntity.getItem().set(ModDataComponents.RACK_CONTENTS, contents.toEmptied());
             final Level level = itemEntity.level();
             if (level instanceof ServerLevel serverLevel) {
-                spawnMobs(serverLevel, contents, itemEntity.getOnPos(), false, itemEntity.getDirection());
+                RackUtils.spawnSulfurCubes(serverLevel, itemEntity.getOnPos(), itemEntity.getDirection(), contents, true, false);
             }
         }
     }
