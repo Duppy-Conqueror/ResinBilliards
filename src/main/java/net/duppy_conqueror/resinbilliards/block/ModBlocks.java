@@ -57,7 +57,6 @@ public class ModBlocks {
     public static final Block PINK_SMOOTH_RESIN_BLOCK_LABELLED;
     public static final Block GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED;
 
-//    public static final Block WHITE_STRIPED_RESIN_BLOCK;
     public static final Block WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK;
     public static final Block WHITE_STRIPED_GRAY_RESIN_BLOCK;
     public static final Block WHITE_STRIPED_BLACK_RESIN_BLOCK;
@@ -75,7 +74,6 @@ public class ModBlocks {
     public static final Block WHITE_STRIPED_PINK_RESIN_BLOCK;
     public static final Block WHITE_STRIPED_GOLDEN_RESIN_BLOCK;
 
-//    public static final Block WHITE_STRIPED_RESIN_BLOCK_LABELLED;
     public static final Block WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK_LABELLED;
     public static final Block WHITE_STRIPED_GRAY_RESIN_BLOCK_LABELLED;
     public static final Block WHITE_STRIPED_BLACK_RESIN_BLOCK_LABELLED;
