@@ -28,7 +28,7 @@ public class RackDispenserBehavior extends DefaultDispenseItemBehavior {
             final BlockPos frontPos = dispenserPos.relative(dispenserFacing);
             final RackContents contents = dispensed.get(ModDataComponents.RACK_CONTENTS);
 
-            if (contents == null) {
+            if (contents == null || contents.isEmpty()) {
                 return dispensed;
             }
 
