@@ -34,7 +34,7 @@ public class RackDispenserBehavior extends DefaultDispenseItemBehavior {
 
             // The spawning orientation depends on the dispenser's facing direction, similar to that of a player using a rack.
             // If the dispenser is facing up or down (e.g., vertically):
-            //  - Get the strongest neighboring redstone signal value (NOT the value of the redstone signal that triggers the dispenser)
+            //  - Get the strongest neighboring redstone signal value
             //  - Modulo the value by 4, the orientation will be North for 0, East for 1, South for 2 and West for 3.
             // Otherwise, the orientation is the same as the dispenser's facing direction.
             final Direction useDirection;
