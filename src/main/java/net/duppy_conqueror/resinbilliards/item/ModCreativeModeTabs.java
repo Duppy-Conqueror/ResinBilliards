@@ -31,7 +31,7 @@ public class ModCreativeModeTabs {
 
         RESIN_BILLIARDS_TAB = FabricCreativeModeTab.builder()
             .title(Component.translatable("itemGroup.resinbilliards"))
-            .icon(() -> new ItemStack(ModBlocks.WHITE_SMOOTH_RESIN_BLOCK))
+            .icon(() -> new ItemStack(ModBlocks.BLACK_SMOOTH_RESIN_BLOCK_LABELLED))
             .displayItems(ModCreativeModeTabs::addItems)
             .build();
 
