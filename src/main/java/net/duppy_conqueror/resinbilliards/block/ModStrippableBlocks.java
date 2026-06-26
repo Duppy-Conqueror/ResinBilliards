@@ -12,7 +12,7 @@ public class ModStrippableBlocks {
         register(ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK, ModBlocks.SMOOTH_RESIN_BLOCK);
         register(ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED, ModBlocks.SMOOTH_RESIN_BLOCK);
         register(ModBlocks.WHITE_STRIPED_GOLDEN_RESIN_BLOCK, ModBlocks.SMOOTH_RESIN_BLOCK);
-        register(ModBlocks.WHITE_STRIPED_GOLDEN_RESIN_BLOCK, ModBlocks.SMOOTH_RESIN_BLOCK);
+        register(ModBlocks.WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED, ModBlocks.SMOOTH_RESIN_BLOCK);
     }
 
     private static void register(final Block input, final Block stripped) {
