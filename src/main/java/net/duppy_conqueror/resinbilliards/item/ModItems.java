@@ -236,7 +236,7 @@ public class ModItems {
     }
 
     private static Item registerBlockItem(final BlockItemId blockItemId, final Block block, final UnaryOperator<Item.Properties> propertiesFunction) {
-        return registerBlockItem(blockItemId, block, (b, p) -> new BlockItem(block, propertiesFunction.apply(p)));
+        return registerBlockItem(blockItemId, block, (b, p) -> new BlockItem(b, propertiesFunction.apply(p)));
     }
 
     private static BlockItem registerBlockItem(final BlockItemId blockItemId, final Block block, final BiFunction<Block, Item.Properties, BlockItem> itemFactory) {
