@@ -89,8 +89,8 @@ public class ClientRackTooltip implements ClientTooltipComponent {
 
     private static void extractEmptyRackTooltip(final Font font, final int x, final int y, final int w, final int h, final GuiGraphicsExtractor graphics, final int capacity) {
         int drawY = y;
-        extractTooltipTexts(x, y, w, h, font, graphics);
-        drawY += tooltipTextsHeight(w, font);
+//        extractTooltipTexts(x, y, w, h, font, graphics);
+//        drawY += tooltipTextsHeight(w, font);
         extractEmptyRackDescriptionText(x, drawY, w, h, font, graphics, capacity);
         drawY += emptyRackDescriptionTextHeight(w, font, capacity) + PROGRESSBAR_MARGIN_Y;
         extractProgressbar(x, drawY, w, font, graphics, 0, 1);
@@ -111,8 +111,9 @@ public class ClientRackTooltip implements ClientTooltipComponent {
             extractSlotsGeneric(font, x, drawY, w, h, graphics);
         }
         drawY += this.gridHeight();
-        extractTooltipTexts(x, drawY, w, h, font, graphics);
-        drawY += tooltipTextsHeight(w, font) + PROGRESSBAR_MARGIN_Y;
+//        extractTooltipTexts(x, drawY, w, h, font, graphics);
+//        drawY +=  tooltipTextsHeight(w, font) + PROGRESSBAR_MARGIN_Y;
+        drawY += PROGRESSBAR_MARGIN_Y;
         extractProgressbar(x, drawY, w, font, graphics, this.contents.size(), this.contents.capacity());
     }
 
@@ -224,7 +225,8 @@ public class ClientRackTooltip implements ClientTooltipComponent {
     }
 
     private int nonEmptyRackBackgroundHeight(final int w, final Font font) {
-        return this.gridHeight() + tooltipTextsHeight(w, font) + PROGRESSBAR_MARGIN_Y + PROGRESSBAR_HEIGHT + PROGRESSBAR_MARGIN_Y;
+//        return this.gridHeight() + tooltipTextsHeight(w, font) + PROGRESSBAR_MARGIN_Y + PROGRESSBAR_HEIGHT + PROGRESSBAR_MARGIN_Y;
+        return this.gridHeight() + PROGRESSBAR_MARGIN_Y + PROGRESSBAR_HEIGHT + PROGRESSBAR_MARGIN_Y;
     }
 
     private int gridHeight() {
@@ -257,7 +259,8 @@ public class ClientRackTooltip implements ClientTooltipComponent {
     }
 
     private static int emptyRackBackgroundHeight(final int w, final Font font, final int capacity) {
-        return tooltipTextsHeight(w, font) + emptyRackDescriptionTextHeight(w, font, capacity) + PROGRESSBAR_HEIGHT + PROGRESSBAR_MARGIN_Y * 2;
+//        return tooltipTextsHeight(w, font) +  emptyRackDescriptionTextHeight(w, font, capacity) + PROGRESSBAR_HEIGHT + PROGRESSBAR_MARGIN_Y * 2;
+        return emptyRackDescriptionTextHeight(w, font, capacity) + PROGRESSBAR_HEIGHT + PROGRESSBAR_MARGIN_Y * 2;
     }
 
     private static int emptyRackDescriptionTextHeight(final int w, final Font font, final int capacity) {
@@ -265,16 +268,16 @@ public class ClientRackTooltip implements ClientTooltipComponent {
     }
 
     // Tooltip texts
-    private static int tooltipTextsHeight(final int w, final Font font) {
-        return (font.split(RACK_TOOLTIP_INSERT_TEXT, w).size() + font.split(RACK_TOOLTIP_EXTRACT_TEXT, w).size()) * font.lineHeight;
-    }
+//    private static int tooltipTextsHeight(final int w, final Font font) {
+//        return (font.split(RACK_TOOLTIP_INSERT_TEXT, w).size() + font.split(RACK_TOOLTIP_EXTRACT_TEXT, w).size()) * font.lineHeight;
+//    }
 
-    private static void extractTooltipTexts(final int x, final int y, final int w, final int h, final Font font, final GuiGraphicsExtractor graphics) {
-        int drawY = y;
-        graphics.textWithWordWrap(font, RACK_TOOLTIP_INSERT_TEXT, x, y, w, 0xFFAAAAAA);
-        drawY += font.split(RACK_TOOLTIP_INSERT_TEXT, w).size() * font.lineHeight;
-        graphics.textWithWordWrap(font, RACK_TOOLTIP_EXTRACT_TEXT, x, drawY, w, 0xFFAAAAAA);
-    }
+//    private static void extractTooltipTexts(final int x, final int y, final int w, final int h, final Font font, final GuiGraphicsExtractor graphics) {
+//        int drawY = y;
+//        graphics.textWithWordWrap(font, RACK_TOOLTIP_INSERT_TEXT, x, y, w, 0xFFAAAAAA);
+//        drawY += font.split(RACK_TOOLTIP_INSERT_TEXT, w).size() * font.lineHeight;
+//        graphics.textWithWordWrap(font, RACK_TOOLTIP_EXTRACT_TEXT, x, drawY, w, 0xFFAAAAAA);
+//    }
 
     // Progress bar
     private static int getProgressBarFill(final int w, final int size, final int capacity) {
