@@ -1,6 +1,7 @@
 package net.duppy_conqueror.resinbilliards.client.data;
 
 import net.duppy_conqueror.resinbilliards.tags.ModBlockItemTags;
+import net.duppy_conqueror.resinbilliards.tags.ModItemTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -31,10 +32,16 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         new ModBlockItemTagsProvider(tagId -> BlockItemTagsProvider.wrapForItems(this.tag(tagId.item()))).run();
-        this.tag(ItemTags.SULFUR_CUBE_ARCHETYPE_FAST_FLAT)
+        this.tag(ModItemTags.SULFUR_CUBE_ARCHETYPE_FAST_FLAT_REGULAR_FRICTION)
             .addTag(ModBlockItemTags.SMOOTH_RESIN_BLOCKS.item())
             .addTag(ModBlockItemTags.SMOOTH_RESIN_BLOCKS_LABELLED.item())
             .addTag(ModBlockItemTags.STRIPED_RESIN_BLOCKS.item())
             .addTag(ModBlockItemTags.STRIPED_RESIN_BLOCKS_LABELLED.item());
+
+        this.tag(ModItemTags.SULFUR_CUBE_ARCHETYPE_FAST_FLAT_EXTRA_SLIDING);
+
+        this.tag(ItemTags.SULFUR_CUBE_SWALLOWABLE)
+            .addTag(ModItemTags.SULFUR_CUBE_ARCHETYPE_FAST_FLAT_REGULAR_FRICTION)
+            .addTag(ModItemTags.SULFUR_CUBE_ARCHETYPE_FAST_FLAT_EXTRA_SLIDING);
     }
 }
