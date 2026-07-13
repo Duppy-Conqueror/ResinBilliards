@@ -3,31 +3,31 @@
     {
       "amount": -1.0,
       "attribute": "minecraft:knockback_resistance",
-      "id": "minecraft:fast_flat_extra_sliding_add_knockback_resistance",
+      "id": "resinbilliards:fast_flat_extra_sliding_add_knockback_resistance",
       "operation": "add_value"
     },
     {
       "amount": -1.0,
       "attribute": "minecraft:explosion_knockback_resistance",
-      "id": "minecraft:fast_flat_extra_sliding_add_explosion_knockback_resistance",
+      "id": "resinbilliards:fast_flat_extra_sliding_add_explosion_knockback_resistance",
       "operation": "add_value"
     },
     {
       "amount": 0.5,
       "attribute": "minecraft:bounciness",
-      "id": "minecraft:fast_flat_extra_sliding_add_bounciness",
+      "id": "resinbilliards:fast_flat_extra_sliding_add_bounciness",
       "operation": "add_value"
     },
     {
       "amount": -0.99,
       "attribute": "minecraft:friction_modifier",
-      "id": "minecraft:fast_flat_extra_sliding_mul_friction_modifier",
+      "id": "resinbilliards:fast_flat_extra_sliding_mul_friction_modifier",
       "operation": "add_multiplied_total"
     },
     {
       "amount": -0.99,
       "attribute": "minecraft:air_drag_modifier",
-      "id": "minecraft:fast_flat_extra_sliding_mul_air_drag_modifier",
+      "id": "resinbilliards:fast_flat_extra_sliding_mul_air_drag_modifier",
       "operation": "add_multiplied_total"
     }
   ],
