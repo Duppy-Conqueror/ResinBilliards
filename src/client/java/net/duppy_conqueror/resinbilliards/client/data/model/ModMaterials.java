@@ -8,7 +8,7 @@ public class ModMaterials {
     public static final Material LABEL_1, LABEL_2, LABEL_3, LABEL_4, LABEL_5, LABEL_6, LABEL_7, LABEL_8;
     public static final Material LABEL_9, LABEL_10, LABEL_11, LABEL_12, LABEL_13, LABEL_14, LABEL_15;
 
-    public static final Material LABEL_RED_DOT, LABEL_TARGET;
+    public static final Material LABEL_CROSS, LABEL_TARGET;
     public static final Material LABEL_HAPPY_GHAST, LABEL_GHAST;
     public static final Material LABEL_SKULL, LABEL_CREAKING;
     public static final Material LABEL_WITHER;
@@ -36,24 +36,24 @@ public class ModMaterials {
         LABEL_14 = createMaterial("block/label_14");
         LABEL_15 = createMaterial("block/label_15");
 
-        LABEL_RED_DOT =createMaterial("block/label_red_dot");
+        LABEL_CROSS = createMaterial("block/label_cross");
         LABEL_TARGET = createMaterial("block/label_target");
         LABEL_HAPPY_GHAST = createMaterial("block/label_happy_ghast");
         LABEL_GHAST = createMaterial("block/label_ghast");
-        LABEL_SKULL =createMaterial("block/label_skull");
+        LABEL_SKULL = createMaterial("block/label_skull");
         LABEL_CREAKING = createMaterial("block/label_creaking");
         LABEL_WITHER = createMaterial("block/label_wither");
-        LABEL_CREEPER =createMaterial("block/label_creeper");
+        LABEL_CREEPER = createMaterial("block/label_creeper");
         LABEL_SLIME = createMaterial("block/label_slime");
-        LABEL_GUARDIAN =createMaterial("block/label_guardian");
+        LABEL_GUARDIAN = createMaterial("block/label_guardian");
         LABEL_WARDEN = createMaterial("block/label_warden");
-        LABEL_ALLAY =createMaterial("block/label_allay");
+        LABEL_ALLAY = createMaterial("block/label_allay");
         LABEL_AXOLOTL = createMaterial("block/label_axolotl");
-        LABEL_ENDERMAN =createMaterial("block/label_enderman");
+        LABEL_ENDERMAN = createMaterial("block/label_enderman");
         LABEL_ENDERDRAGON = createMaterial("block/label_enderdragon");
-        LABEL_SHEEP =createMaterial("block/label_sheep");
+        LABEL_SHEEP = createMaterial("block/label_sheep");
         LABEL_PIG = createMaterial("block/label_pig");
-        LABEL_BEE =createMaterial("block/label_bee");
+        LABEL_BEE = createMaterial("block/label_bee");
         LABEL_SNOUT = createMaterial("block/label_snout");
     }
 

@@ -66,7 +66,7 @@ public class ModModelProvider extends FabricModelProvider {
                     ModBlocks.WHITE_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor),
                     ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor),
                     ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.white(),
-                    STRIPED_LABELS.pick(dyeColor)
+                    WHITE_STRIPED_LABELS.pick(dyeColor)
                 );
             }
         });
@@ -130,14 +130,14 @@ public class ModModelProvider extends FabricModelProvider {
     }
 
     private static final ColorCollection<Material> SMOOTH_LABELS = ColorUtils.createColorCollection(
-        ModMaterials.LABEL_RED_DOT, ModMaterials.LABEL_HAPPY_GHAST, ModMaterials.LABEL_SKULL, ModMaterials.LABEL_8,
+        ModMaterials.LABEL_CROSS, ModMaterials.LABEL_HAPPY_GHAST, ModMaterials.LABEL_SKULL, ModMaterials.LABEL_8,
         ModMaterials.LABEL_7, ModMaterials.LABEL_3, ModMaterials.LABEL_5, ModMaterials.LABEL_1,
         ModMaterials.LABEL_CREEPER, ModMaterials.LABEL_6, ModMaterials.LABEL_GUARDIAN, ModMaterials.LABEL_ALLAY,
         ModMaterials.LABEL_2, ModMaterials.LABEL_4, ModMaterials.LABEL_ENDERMAN, ModMaterials.LABEL_SHEEP
     );
 
-    private static final ColorCollection<Material> STRIPED_LABELS = ColorUtils.createColorCollection(
-        ModMaterials.LABEL_TARGET, ModMaterials.LABEL_GHAST, ModMaterials.LABEL_CREAKING, ModMaterials.LABEL_WITHER,
+    private static final ColorCollection<Material> WHITE_STRIPED_LABELS = ColorUtils.createColorCollection(
+        null, ModMaterials.LABEL_GHAST, ModMaterials.LABEL_CREAKING, ModMaterials.LABEL_WITHER,
         ModMaterials.LABEL_15, ModMaterials.LABEL_11, ModMaterials.LABEL_13, ModMaterials.LABEL_9,
         ModMaterials.LABEL_SLIME, ModMaterials.LABEL_14, ModMaterials.LABEL_WARDEN, ModMaterials.LABEL_AXOLOTL,
         ModMaterials.LABEL_10, ModMaterials.LABEL_12, ModMaterials.LABEL_ENDERDRAGON, ModMaterials.LABEL_PIG
