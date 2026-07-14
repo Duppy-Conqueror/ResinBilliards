@@ -1,2 +1,2 @@
 # ResinBilliards
-A Minecraft mod that adds smooth and striped variants of stained resin blocks. Use it for building, or give it to a sulfur cube to make real-life billiard balls.
+A mod that adds billiard-related blocks and items. Players can create billiard minigames with sulfur cubes equipped with colourful resin blocks, which mimic real-life billiard balls made of phenolic resin.
