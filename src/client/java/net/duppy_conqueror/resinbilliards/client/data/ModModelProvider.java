@@ -4,6 +4,7 @@ import net.duppy_conqueror.resinbilliards.block.ModBlocks;
 import net.duppy_conqueror.resinbilliards.client.data.model.ModMaterials;
 import net.duppy_conqueror.resinbilliards.client.data.model.ModModelTemplates;
 import net.duppy_conqueror.resinbilliards.client.data.model.ModTextureSlots;
+import net.duppy_conqueror.resinbilliards.client.mixin.BlockModelGeneratorsAccessor;
 import net.duppy_conqueror.resinbilliards.item.ModItems;
 import net.duppy_conqueror.resinbilliards.utils.ColorUtils;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
@@ -93,7 +94,7 @@ public class ModModelProvider extends FabricModelProvider {
             .put(ModTextureSlots.LABEL, label);
         final Identifier modelId = ModModelTemplates.STAINED_SMOOTH_RESIN_BLOCK_LABELLED.create(block, textures, generators.modelOutput);
         generators.blockStateOutput.accept(
-            MultiVariantGenerator.dispatch(block, BlockModelGenerators.plainVariant(modelId)).with(BlockModelGenerators.ROTATION_FACING)
+            MultiVariantGenerator.dispatch(block, BlockModelGenerators.plainVariant(modelId)).with(BlockModelGeneratorsAccessor.ROTATION_FACING())
         );
     }
 
@@ -106,7 +107,7 @@ public class ModModelProvider extends FabricModelProvider {
         final Identifier modelId = ModModelTemplates.STAINED_STRIPED_RESIN_BLOCK.create(block, textures, generators.modelOutput);
         final MultiVariant variant = BlockModelGenerators.plainVariant(modelId);
         generators.blockStateOutput.accept(
-            MultiVariantGenerator.dispatch(block, variant).with(BlockModelGenerators.createRotatedPillar())
+            MultiVariantGenerator.dispatch(block, variant).with(BlockModelGeneratorsAccessor.createRotatedPillar())
         );
     }
 
@@ -120,7 +121,7 @@ public class ModModelProvider extends FabricModelProvider {
         final Identifier modelId = ModModelTemplates.STAINED_STRIPED_RESIN_BLOCK_LABELLED.create(block, textures, generators.modelOutput);
         final MultiVariant variant = BlockModelGenerators.plainVariant(modelId);
         generators.blockStateOutput.accept(
-            MultiVariantGenerator.dispatch(block, variant).with(BlockModelGenerators.ROTATION_FACING)
+            MultiVariantGenerator.dispatch(block, variant).with(BlockModelGeneratorsAccessor.ROTATION_FACING())
         );
     }
 

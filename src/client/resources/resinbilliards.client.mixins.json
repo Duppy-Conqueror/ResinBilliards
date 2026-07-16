@@ -1,17 +1,17 @@
 {
-	"required": true,
-	"package": "net.duppy_conqueror.resinbilliards.client.mixin",
-	"compatibilityLevel": "JAVA_25",
-	"client": [
-
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	},
-	"mixins": [
-		"ClientTooltipComponentMixin"
-	]
+  "required": true,
+  "package": "net.duppy_conqueror.resinbilliards.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "mixins": [
+    "BlockModelGeneratorsAccessor",
+    "ClientTooltipComponentMixin"
+  ]
 }
