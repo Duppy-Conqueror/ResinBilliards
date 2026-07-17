@@ -29,12 +29,16 @@ public class ModModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators generators) {
-        // Smooth
+        // Smooth Resin Block
         generators.createTrivialCube(ModBlocks.SMOOTH_RESIN_BLOCK);
+
+        // Stained Smooth Resin Blocks
         ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.forEach(generators::createTrivialCube);
+
+        // Golden Smooth Resin Block
         generators.createTrivialCube(ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK);
 
-        // Smooth Labelled
+        // Stained Smooth Resin Blocks, Labelled
         ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor ->
             generateSmoothResinBlocksLabelled(generators,
                 ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS_LABELLED.pick(dyeColor),
@@ -42,9 +46,15 @@ public class ModModelProvider extends FabricModelProvider {
                 SMOOTH_LABELS.pick(dyeColor)
             )
         );
-        generateSmoothResinBlocksLabelled(generators, ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED, ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK, ModMaterials.LABEL_BEE);
 
-        // Striped
+        // Golden Smooth Resin Block, Labelled
+        generateSmoothResinBlocksLabelled(generators,
+            ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED,
+            ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK,
+            ModMaterials.LABEL_BEE
+        );
+
+        // White-striped Resin Blocks
         ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor -> {
             if (dyeColor != DyeColor.WHITE) {
                 generateStripedResinBlocks(generators,
@@ -54,13 +64,15 @@ public class ModModelProvider extends FabricModelProvider {
                 );
             }
         });
+
+        // White-striped Golden Resin Block
         generateStripedResinBlocks(generators,
             ModBlocks.WHITE_STRIPED_GOLDEN_RESIN_BLOCK,
             ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK,
             ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.white()
         );
 
-        // Striped Labelled
+        // White-striped Resin Blocks, Labelled
         ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor -> {
             if (dyeColor != DyeColor.WHITE) {
                 generateStripedResinBlocksLabelled(generators,
@@ -71,6 +83,8 @@ public class ModModelProvider extends FabricModelProvider {
                 );
             }
         });
+
+        // White-striped Golden Resin Blocks, Labelled
         generateStripedResinBlocksLabelled(generators,
             ModBlocks.WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED,
             ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK,
