@@ -108,7 +108,7 @@ public class ModBlocks {
         GRAY_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.GRAY_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.GRAY));
         BLACK_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.BLACK_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.BLACK));
         BROWN_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.BROWN_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.BROWN));
-        RED_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.RED_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.BROWN));
+        RED_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.RED_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.RED));
         ORANGE_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.ORANGE_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.ORANGE));
         YELLOW_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.YELLOW_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.YELLOW));
         LIME_SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.LIME_SMOOTH_RESIN_BLOCK, Block::new, dyedResinBlockProperties(DyeColor.LIME));
@@ -126,7 +126,7 @@ public class ModBlocks {
         GRAY_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.GRAY_SMOOTH_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.GRAY));
         BLACK_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.BLACK_SMOOTH_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.BLACK));
         BROWN_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.BROWN_SMOOTH_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.BROWN));
-        RED_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.RED_SMOOTH_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.BROWN));
+        RED_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.RED_SMOOTH_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.RED));
         ORANGE_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.ORANGE_SMOOTH_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.ORANGE));
         YELLOW_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.YELLOW_SMOOTH_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.YELLOW));
         LIME_SMOOTH_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.LIME_SMOOTH_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.LIME));
@@ -143,7 +143,7 @@ public class ModBlocks {
         WHITE_STRIPED_GRAY_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_GRAY_RESIN_BLOCK, rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.GRAY));
         WHITE_STRIPED_BLACK_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_BLACK_RESIN_BLOCK, rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.BLACK));
         WHITE_STRIPED_BROWN_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_BROWN_RESIN_BLOCK, rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.BROWN));
-        WHITE_STRIPED_RED_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_RED_RESIN_BLOCK, rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.BROWN));
+        WHITE_STRIPED_RED_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_RED_RESIN_BLOCK, rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.RED));
         WHITE_STRIPED_ORANGE_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_ORANGE_RESIN_BLOCK, rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.ORANGE));
         WHITE_STRIPED_YELLOW_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_YELLOW_RESIN_BLOCK, rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.YELLOW));
         WHITE_STRIPED_LIME_RESIN_BLOCK = registerBlock(ModBlockItemIds.WHITE_STRIPED_LIME_RESIN_BLOCK, rotatedPillarBlockFactory(Direction.Axis.X), dyedResinBlockProperties(DyeColor.LIME));
@@ -160,7 +160,7 @@ public class ModBlocks {
         WHITE_STRIPED_GRAY_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.WHITE_STRIPED_GRAY_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.GRAY));
         WHITE_STRIPED_BLACK_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.WHITE_STRIPED_BLACK_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.BLACK));
         WHITE_STRIPED_BROWN_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.WHITE_STRIPED_BROWN_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.BROWN));
-        WHITE_STRIPED_RED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.WHITE_STRIPED_RED_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.BROWN));
+        WHITE_STRIPED_RED_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.WHITE_STRIPED_RED_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.RED));
         WHITE_STRIPED_ORANGE_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.WHITE_STRIPED_ORANGE_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.ORANGE));
         WHITE_STRIPED_YELLOW_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.WHITE_STRIPED_YELLOW_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.YELLOW));
         WHITE_STRIPED_LIME_RESIN_BLOCK_LABELLED = registerBlock(ModBlockItemIds.WHITE_STRIPED_LIME_RESIN_BLOCK_LABELLED, simpleDirectionalBlockFactory(Direction.UP), dyedResinBlockProperties(DyeColor.LIME));
