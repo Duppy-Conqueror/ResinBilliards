@@ -1,8 +1,8 @@
 package net.duppy_conqueror.resinbilliards.dispenser;
 
 import net.duppy_conqueror.resinbilliards.component.ModDataComponents;
+import net.duppy_conqueror.resinbilliards.item.RackItem;
 import net.duppy_conqueror.resinbilliards.item.component.RackContents;
-import net.duppy_conqueror.resinbilliards.utils.RackUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
@@ -50,7 +50,7 @@ public class RackDispenserBehavior extends DefaultDispenseItemBehavior {
                 useDirection = dispenserFacing;
             }
 
-            final boolean spawnResult = RackUtils.spawnSulfurCubes(level, frontPos, useDirection, contents, true, false);
+            final boolean spawnResult = RackItem.spawnSulfurCubes(level, frontPos, useDirection, contents, true, false);
             if (spawnResult) {
                 dispensed.set(ModDataComponents.RACK_CONTENTS, contents.toEmptied());
             }
