@@ -1,5 +1,6 @@
 package net.duppy_conqueror.resinbilliards.client.data;
 
+import net.duppy_conqueror.resinbilliards.references.ModItemIds;
 import net.duppy_conqueror.resinbilliards.tags.ModBlockItemTags;
 import net.duppy_conqueror.resinbilliards.tags.ModItemTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -32,6 +33,12 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         new ModBlockItemTagsProvider(tagId -> BlockItemTagsProvider.wrapForItems(this.tag(tagId.item()))).run();
+        this.tag(ModItemTags.RACKS)
+            .add(ModItemIds.SMALL_TRIANGULAR_RACK)
+            .add(ModItemIds.MEDIUM_TRIANGULAR_RACK)
+            .add(ModItemIds.LARGE_TRIANGULAR_RACK)
+            .add(ModItemIds.DIAMOND_SHAPED_RACK);
+
         this.tag(ModItemTags.SULFUR_CUBE_ARCHETYPE_FAST_FLAT_REGULAR_FRICTION)
             .addTag(ModBlockItemTags.SMOOTH_RESIN_BLOCKS.item())
             .addTag(ModBlockItemTags.SMOOTH_RESIN_BLOCKS_LABELLED.item())
