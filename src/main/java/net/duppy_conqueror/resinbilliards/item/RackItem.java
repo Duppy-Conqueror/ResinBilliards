@@ -109,12 +109,22 @@ public class RackItem extends Item {
                     self.set(ModDataComponents.RACK_CONTENTS, contents.toImmutable());
                     return true;
                 } else if (other.is(Items.SULFUR_CUBE_BUCKET)) {
-                    if (slot.allowModification(player) && contents.tryInsert(other)) {
-                        carriedItem.set(Items.BUCKET.getDefaultInstance());
+                    boolean insertResult = false;
+                    if (slot.allowModification(player)) {
+                        if (contents.hasEntrySelected()) {
+                            insertResult = contents.trySwap(other);
+                        } else if (contents.tryInsert(other)) {
+                            carriedItem.set(Items.BUCKET.getDefaultInstance());
+                            insertResult = true;
+                        }
+                    }
+
+                    if (insertResult) {
                         playInsertSound(player);
                     } else {
                         playInsertFailSound(player);
                     }
+
                     self.set(ModDataComponents.RACK_CONTENTS, contents.toImmutable());
                     return true;
                 }
@@ -139,6 +149,24 @@ public class RackItem extends Item {
     public int getBarColor(ItemStack self) {
         final RackContents contents = self.getOrDefault(ModDataComponents.RACK_CONTENTS, RackContents.EMPTY);
         return contents.isFull() ? FULL_BAR_COLOR : BAR_COLOR;
+    }
+
+    public static void toggleSelectedIndex(final ItemStack stack, final int selectedEntryIndex) {
+        RackContents initialContents = stack.get(ModDataComponents.RACK_CONTENTS);
+        if (initialContents != null) {
+            Mutable mutableContents = new Mutable(initialContents);
+            mutableContents.toggleSelectedItem(selectedEntryIndex);
+            stack.set(ModDataComponents.RACK_CONTENTS, mutableContents.toImmutable());
+        }
+    }
+
+    public static int getSelectedEntryIndex(final ItemStack stack) {
+        return stack.getOrDefault(ModDataComponents.RACK_CONTENTS, RackContents.EMPTY).getSelectedEntryIndex();
+    }
+
+    public static int getNumberOfEntriesToShow(final ItemStack stack) {
+        RackContents contents = stack.getOrDefault(ModDataComponents.RACK_CONTENTS, RackContents.EMPTY);
+        return contents.getNumberOfEntriesToShow();
     }
 
     @Override

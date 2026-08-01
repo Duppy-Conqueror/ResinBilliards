@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
+import net.duppy_conqueror.resinbilliards.utils.RackContentsUtils;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -32,16 +33,35 @@ public class RackContents implements TooltipComponent {
     private final List<Vec3> placementOffsets;
     private final List<Entry> entries;
 
-    public RackContents(final @NonNull List<Vec3> placementOffsets, final @NonNull List<Entry> entries) {
+    private final int selectedEntryIndex;
+
+    public RackContents(final @NonNull List<Vec3> placementOffsets, final @NonNull List<Entry> entries, final int selectedEntryIndex) {
         if (placementOffsets.size() < entries.size()) {
             throw new IllegalArgumentException("Size of 'placement_offsets' must be equal or greater than size of 'entries'");
         }
-        this.placementOffsets = placementOffsets;
+
+        if (placementOffsets.equals(RackContentsUtils.TRIANGULAR_6)) {
+            this.placementOffsets = RackContentsUtils.TRIANGULAR_6;
+        } else if (placementOffsets.equals(RackContentsUtils.TRIANGULAR_10)) {
+            this.placementOffsets = RackContentsUtils.TRIANGULAR_10;
+        } else if (placementOffsets.equals(RackContentsUtils.TRIANGULAR_15)) {
+            this.placementOffsets = RackContentsUtils.TRIANGULAR_15;
+        } else if (placementOffsets.equals(RackContentsUtils.DIAMOND_9)) {
+            this.placementOffsets = RackContentsUtils.DIAMOND_9;
+        } else {
+            this.placementOffsets = placementOffsets;
+        }
+
         this.entries = entries;
+        this.selectedEntryIndex = selectedEntryIndex;
+    }
+
+    public RackContents(final @NonNull List<Vec3> placementOffsets, final @NonNull List<Entry> entries) {
+        this(placementOffsets, entries, -1);
     }
 
     public RackContents(final @NonNull List<Vec3> placementOffsets) {
-        this(placementOffsets, List.of());
+        this(placementOffsets, List.of(), -1);
     }
 
     public List<Vec3> placementOffsets() {
@@ -66,6 +86,29 @@ public class RackContents implements TooltipComponent {
 
     public int capacity() {
         return this.placementOffsets.size();
+    }
+
+    public int getNumberOfEntriesToShow() {
+        if (this.placementOffsets == RackContentsUtils.TRIANGULAR_6
+            || this.placementOffsets == RackContentsUtils.TRIANGULAR_10
+            || this.placementOffsets == RackContentsUtils.TRIANGULAR_15
+            || this.placementOffsets == RackContentsUtils.DIAMOND_9) {
+            return this.capacity();
+        } else {
+            int numberOfItemStacks = this.size();
+            int availableItemsToShow = numberOfItemStacks > 12 ? 11 : 12;
+            int itemsOnNonFullRow = numberOfItemStacks % 4;
+            int emptySpaceOnNonFullRow = itemsOnNonFullRow == 0 ? 0 : 4 - itemsOnNonFullRow;
+            return Math.min(numberOfItemStacks, availableItemsToShow - emptySpaceOnNonFullRow);
+        }
+    }
+
+    public int getSelectedEntryIndex() {
+        return this.selectedEntryIndex;
+    }
+
+    public RackContents.@Nullable Entry getSelectedEntry() {
+        return this.selectedEntryIndex == -1 ? null : this.entries.get(this.selectedEntryIndex); // TODO: Temp impl, needs correction
     }
 
     public RackContents toEmptied() {
@@ -109,13 +152,17 @@ public class RackContents implements TooltipComponent {
         private final List<Vec3> placementOffsets;
         private final List<Entry> entries;
 
+        private int selectedEntryIndex;
+
         public Mutable(final @NonNull RackContents contents) {
             this.placementOffsets = contents.placementOffsets;
             this.entries = new ArrayList<>(contents.entries);
+            this.selectedEntryIndex = contents.selectedEntryIndex;
         }
 
         public Mutable clearEntities() {
             this.entries.clear();
+            this.selectedEntryIndex = -1;
             return this;
         }
 
@@ -147,26 +194,66 @@ public class RackContents implements TooltipComponent {
             return true;
         }
 
+        public boolean trySwap(final @NonNull ItemStack bucket) {
+            final SulfurCubeContent sulfurCubeContent = bucket.get(DataComponents.SULFUR_CUBE_CONTENT);
+            final CustomData bucketEntityData = bucket.get(DataComponents.BUCKET_ENTITY_DATA);
+            final Component customName = bucket.getCustomName();
+            final Entry toAdd = new Entry(Optional.ofNullable(sulfurCubeContent), bucketEntityData, Optional.ofNullable(customName));
+            final Entry toSwap = this.entries.get(this.selectedEntryIndex);
+            this.entries.set(this.selectedEntryIndex, toAdd);
+
+            // Overwrite sulfur cube bucket data
+            if (toSwap.sulfurCubeContent().isPresent()) {
+                bucket.set(DataComponents.SULFUR_CUBE_CONTENT, toSwap.sulfurCubeContent().get());
+            }
+            bucket.set(DataComponents.BUCKET_ENTITY_DATA, toSwap.bucketEntityData());
+            // If the cube swapped out has custom name, name the bucket
+            // Otherwise, remove the custom name component (in case the bucket has previously contained a named cube)
+            if (toSwap.customName().isPresent()) {
+                bucket.set(DataComponents.CUSTOM_NAME, toSwap.customName().get());
+            } else {
+                bucket.remove(DataComponents.CUSTOM_NAME);
+            }
+            return true;
+        }
+
         @Nullable
         public ItemStack extractOne(final @NonNull ItemStack bucket) {
             if (this.isEmpty()) {
                 return null;
             }
-            final Entry last = this.entries.removeLast();
-            if (last.sulfurCubeContent().isPresent()) {
-                bucket.set(DataComponents.SULFUR_CUBE_CONTENT, last.sulfurCubeContent().get());
+            final Entry removed = this.hasEntrySelected() ? this.entries.remove(this.selectedEntryIndex) : this.entries.removeLast();
+            if (removed.sulfurCubeContent().isPresent()) {
+                bucket.set(DataComponents.SULFUR_CUBE_CONTENT, removed.sulfurCubeContent().get());
             }
-            bucket.set(DataComponents.BUCKET_ENTITY_DATA, last.bucketEntityData());
-            if (last.customName().isPresent()) {
-                bucket.set(DataComponents.CUSTOM_NAME, last.customName().get());
+            bucket.set(DataComponents.BUCKET_ENTITY_DATA, removed.bucketEntityData());
+            if (removed.customName().isPresent()) {
+                bucket.set(DataComponents.CUSTOM_NAME, removed.customName().get());
             }
+
+            // Refresh the index by toggling with the same index
+            // If the last entry is selected to extract, the index will be automatically toggled to -1
+            this.toggleSelectedItem(this.selectedEntryIndex);
+
             return bucket;
+        }
+
+        public void toggleSelectedItem(final int index) {
+            this.selectedEntryIndex = this.selectedEntryIndex != index && !this.indexIsOutsideAllowedBounds(index) ? index : -1;
+        }
+
+        public boolean hasEntrySelected() {
+            return !this.indexIsOutsideAllowedBounds(this.selectedEntryIndex);
+        }
+
+        private boolean indexIsOutsideAllowedBounds(final int index) {
+            return index < 0 || index >= this.entries.size();
         }
 
         public @NonNull RackContents toImmutable() {
             ImmutableList.Builder<Entry> listBuilder = ImmutableList.builder();
             listBuilder.addAll(this.entries);
-            return new RackContents(this.placementOffsets, listBuilder.build());
+            return new RackContents(this.placementOffsets, listBuilder.build(), this.selectedEntryIndex);
         }
     }
 }
