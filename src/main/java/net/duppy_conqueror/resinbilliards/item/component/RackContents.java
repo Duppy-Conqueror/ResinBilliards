@@ -108,7 +108,7 @@ public class RackContents implements TooltipComponent {
     }
 
     public RackContents.@Nullable Entry getSelectedEntry() {
-        return this.selectedEntryIndex == -1 ? null : this.entries.get(this.selectedEntryIndex); // TODO: Temp impl, needs correction
+        return this.selectedEntryIndex == -1 ? null : this.entries.get(this.selectedEntryIndex);
     }
 
     public RackContents toEmptied() {
