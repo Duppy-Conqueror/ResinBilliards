@@ -1,11 +1,15 @@
 package net.duppy_conqueror.resinbilliards.client.gui.screens.inventory.tooltip;
 
+import net.duppy_conqueror.resinbilliards.ResinBilliards;
 import net.duppy_conqueror.resinbilliards.item.component.RackContents;
 import net.duppy_conqueror.resinbilliards.utils.RackContentsUtils;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -24,6 +28,8 @@ public class ClientRackTooltip implements ClientTooltipComponent {
     private static final Identifier PROGRESSBAR_BORDER_SPRITE = Identifier.withDefaultNamespace("container/bundle/bundle_progressbar_border");
     private static final Identifier PROGRESSBAR_FILL_SPRITE = Identifier.withDefaultNamespace("container/bundle/bundle_progressbar_fill");
     private static final Identifier PROGRESSBAR_FULL_SPRITE = Identifier.withDefaultNamespace("container/bundle/bundle_progressbar_full");
+    private static final Identifier SLOT_HIGHLIGHT_BACK_SPRITE = Identifier.withDefaultNamespace("container/bundle/slot_highlight_back");
+    private static final Identifier SLOT_HIGHLIGHT_FRONT_SPRITE = Identifier.withDefaultNamespace("container/bundle/slot_highlight_front");
 
     // Grid and slot-related values
     private static final int SLOT_SIZE = 24;
@@ -40,8 +46,6 @@ public class ClientRackTooltip implements ClientTooltipComponent {
     // Text components
     private static final Component RACK_FULL_TEXT = Component.translatable("item.resinbilliards.rack.full");
     private static final Component RACK_EMPTY_TEXT = Component.translatable("item.resinbilliards.rack.empty");
-    private static final Component RACK_TOOLTIP_INSERT_TEXT = Component.translatable("item.resinbilliards.rack.tooltip.insert");
-    private static final Component RACK_TOOLTIP_EXTRACT_TEXT = Component.translatable("item.resinbilliards.rack.tooltip.extract");
     private static final Function<Integer, Component> RACK_EMPTY_DESCRIPTION = (i) -> Component.translatable("item.resinbilliards.rack.empty.description", i);
 
     private final RackContents contents;
@@ -62,11 +66,11 @@ public class ClientRackTooltip implements ClientTooltipComponent {
             return GENERIC_GRID_WIDTH;
         }
         final List<Vec3> placementOffsets = contents.placementOffsets();
-        if (placementOffsets.equals(RackContentsUtils.TRIANGULAR_6) || placementOffsets.equals(RackContentsUtils.DIAMOND_9)) {
+        if (placementOffsets == RackContentsUtils.TRIANGULAR_6 || placementOffsets == RackContentsUtils.DIAMOND_9) {
             return SLOT_SIZE * 3;
-        } else if (placementOffsets.equals(RackContentsUtils.TRIANGULAR_10)) {
+        } else if (placementOffsets == RackContentsUtils.TRIANGULAR_10) {
             return SLOT_SIZE * 4;
-        } else if (placementOffsets.equals(RackContentsUtils.TRIANGULAR_15)) {
+        } else if (placementOffsets == RackContentsUtils.TRIANGULAR_15) {
             return SLOT_SIZE * 5;
         }
         return GENERIC_GRID_WIDTH;
@@ -89,31 +93,29 @@ public class ClientRackTooltip implements ClientTooltipComponent {
 
     private static void extractEmptyRackTooltip(final Font font, final int x, final int y, final int w, final int h, final GuiGraphicsExtractor graphics, final int capacity) {
         int drawY = y;
-//        extractTooltipTexts(x, y, w, h, font, graphics);
-//        drawY += tooltipTextsHeight(w, font);
         extractEmptyRackDescriptionText(x, drawY, w, h, font, graphics, capacity);
         drawY += emptyRackDescriptionTextHeight(w, font, capacity) + PROGRESSBAR_MARGIN_Y;
         extractProgressbar(x, drawY, w, font, graphics, 0, 1);
     }
 
     private void extractNonEmptyRackTooltip(final Font font, final int x, final int y, final int w, final int h, final GuiGraphicsExtractor graphics) {
+        ResinBilliards.LOGGER.info("extractNonEmptyRackTooltip: x = {}", x);
         int drawY = y;
         final List<Vec3> placementOffsets = contents.placementOffsets();
-        if (placementOffsets.equals(RackContentsUtils.TRIANGULAR_6)) {
+        if (placementOffsets == RackContentsUtils.TRIANGULAR_6) {
             this.extractSlotsTriangular(font, x, drawY, w, h, graphics, 3);
-        } else if (placementOffsets.equals(RackContentsUtils.TRIANGULAR_10)) {
+        } else if (placementOffsets == RackContentsUtils.TRIANGULAR_10) {
             this.extractSlotsTriangular(font, x, drawY, w, h, graphics, 4);
-        } else if (placementOffsets.equals(RackContentsUtils.TRIANGULAR_15)) {
+        } else if (placementOffsets == RackContentsUtils.TRIANGULAR_15) {
             this.extractSlotsTriangular(font, x, drawY, w, h, graphics, 5);
-        } else if (placementOffsets.equals(RackContentsUtils.DIAMOND_9)) {
+        } else if (placementOffsets == RackContentsUtils.DIAMOND_9) {
             this.extractSlotsDiamond(font, x, drawY, w, h, graphics, 3);
         } else {
             extractSlotsGeneric(font, x, drawY, w, h, graphics);
         }
         drawY += this.gridHeight();
-//        extractTooltipTexts(x, drawY, w, h, font, graphics);
-//        drawY +=  tooltipTextsHeight(w, font) + PROGRESSBAR_MARGIN_Y;
         drawY += PROGRESSBAR_MARGIN_Y;
+        extractSelectedEntryTooltip(font, graphics, x, y, w);
         extractProgressbar(x, drawY, w, font, graphics, this.contents.size(), this.contents.capacity());
     }
 
@@ -210,11 +212,23 @@ public class ClientRackTooltip implements ClientTooltipComponent {
         final GuiGraphicsExtractor graphics
     ) {
         if (shownEntry != null) {
-            final ItemStack itemStack = shownEntry.sulfurCubeContent().map(sulfurCubeContent -> sulfurCubeContent.absorbedBlockItemStack().create())
+            final boolean hasHighlight = slotIndex == this.contents.getSelectedEntryIndex();
+            final ItemStack itemStack = shownEntry.sulfurCubeContent()
+                .map(sulfurCubeContent -> sulfurCubeContent.absorbedBlockItemStack().create())
                 .orElseGet(Items.SULFUR_CUBE_SPAWN_EGG::getDefaultInstance);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_BACKGROUND_SPRITE, drawX, drawY, SLOT_SIZE, SLOT_SIZE);
+            
+            if (hasHighlight) {
+                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_BACK_SPRITE, drawX, drawY, SLOT_SIZE, SLOT_SIZE);
+            } else {
+                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_BACKGROUND_SPRITE, drawX, drawY, SLOT_SIZE, SLOT_SIZE);
+            }
+
             graphics.item(itemStack, drawX + SLOT_MARGIN, drawY + SLOT_MARGIN, slotIndex);
             graphics.itemDecorations(font, itemStack, drawX + SLOT_MARGIN, drawY + SLOT_MARGIN);
+
+            if (hasHighlight) {
+                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, drawX, drawY, SLOT_SIZE, SLOT_SIZE);
+            }
         } else {
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_BACKGROUND_SPRITE, drawX, drawY, SLOT_SIZE, SLOT_SIZE);
         }
@@ -225,17 +239,16 @@ public class ClientRackTooltip implements ClientTooltipComponent {
     }
 
     private int nonEmptyRackBackgroundHeight(final int w, final Font font) {
-//        return this.gridHeight() + tooltipTextsHeight(w, font) + PROGRESSBAR_MARGIN_Y + PROGRESSBAR_HEIGHT + PROGRESSBAR_MARGIN_Y;
         return this.gridHeight() + PROGRESSBAR_MARGIN_Y + PROGRESSBAR_HEIGHT + PROGRESSBAR_MARGIN_Y;
     }
 
     private int gridHeight() {
         final List<Vec3> placementOffsets = contents.placementOffsets();
-        if (placementOffsets.equals(RackContentsUtils.TRIANGULAR_6)) {
+        if (placementOffsets == RackContentsUtils.TRIANGULAR_6) {
             return SLOT_SIZE * 3;
-        } else if (placementOffsets.equals(RackContentsUtils.TRIANGULAR_10)) {
+        } else if (placementOffsets == RackContentsUtils.TRIANGULAR_10) {
             return SLOT_SIZE * 4;
-        } else if (placementOffsets.equals(RackContentsUtils.TRIANGULAR_15) || placementOffsets.equals(RackContentsUtils.DIAMOND_9)) {
+        } else if (placementOffsets == RackContentsUtils.TRIANGULAR_15 || placementOffsets == RackContentsUtils.DIAMOND_9) {
             return SLOT_SIZE * 5;
         }
         return SLOT_SIZE * Mth.positiveCeilDiv(this.defaultSlotCount(), 4);
@@ -243,6 +256,42 @@ public class ClientRackTooltip implements ClientTooltipComponent {
 
     private int getContentXOffset(final int w, final Font font) {
         return (w - this.getWidth(font)) / 2;
+    }
+
+    private void extractSelectedEntryTooltip(final Font font, final GuiGraphicsExtractor graphics, final int x, final int y, final int w) {
+        final RackContents.Entry selectedEntry = this.contents.getSelectedEntry();
+        if (selectedEntry != null) {
+            Component nameComponent;
+            Component contentComponent = null;
+            if (selectedEntry.customName().isPresent()) {
+                nameComponent = Component.literal(selectedEntry.customName().get().getString()).withStyle(ChatFormatting.ITALIC);
+            } else {
+                nameComponent = Component.translatable("entity.minecraft.sulfur_cube");
+            }
+
+            ItemStack itemStack = selectedEntry.sulfurCubeContent()
+                .map(sulfurCubeContent -> sulfurCubeContent.absorbedBlockItemStack().create())
+                .orElseGet(Items.SULFUR_CUBE_SPAWN_EGG::getDefaultInstance);
+            if (!itemStack.is(Items.SULFUR_CUBE_SPAWN_EGG)) {
+                contentComponent = Component.translatable("entity.minecraft.sulfur_cube.content", itemStack.getHoverName()).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY);
+            }
+//            int textWidth = contentComponent == null ? font.width(nameComponent.getVisualOrderText()) : Math.max(font.width(nameComponent.getVisualOrderText()), font.width(contentComponent.getVisualOrderText()));
+//            int centerTooltip = x + w / 2 - 12;
+            ClientTooltipComponent entityNameTooltip = ClientTooltipComponent.create(nameComponent.getVisualOrderText());
+
+            List<ClientTooltipComponent> lines;
+            final int drawX = x - 12; // DefaultTooltipPositioner offset compensation
+            int drawY;
+            if (contentComponent == null) {
+                lines = List.of(entityNameTooltip);
+                drawY = y - PROGRESSBAR_HEIGHT - PROGRESSBAR_MARGIN_Y;
+            } else {
+                lines = List.of(entityNameTooltip, ClientTooltipComponent.create(contentComponent.getVisualOrderText()));
+                drawY = y - PROGRESSBAR_HEIGHT * 2 - PROGRESSBAR_MARGIN_Y;
+            }
+
+            graphics.tooltip(font, lines, drawX, drawY, DefaultTooltipPositioner.INSTANCE, itemStack.get(DataComponents.TOOLTIP_STYLE));
+        }
     }
 
     private static void extractProgressbar(final int x, final int y, final int w, final Font font, final GuiGraphicsExtractor graphics, final int size, final int capacity) {
@@ -259,25 +308,12 @@ public class ClientRackTooltip implements ClientTooltipComponent {
     }
 
     private static int emptyRackBackgroundHeight(final int w, final Font font, final int capacity) {
-//        return tooltipTextsHeight(w, font) +  emptyRackDescriptionTextHeight(w, font, capacity) + PROGRESSBAR_HEIGHT + PROGRESSBAR_MARGIN_Y * 2;
         return emptyRackDescriptionTextHeight(w, font, capacity) + PROGRESSBAR_HEIGHT + PROGRESSBAR_MARGIN_Y * 2;
     }
 
     private static int emptyRackDescriptionTextHeight(final int w, final Font font, final int capacity) {
         return font.split(RACK_EMPTY_DESCRIPTION.apply(capacity), w).size() * font.lineHeight;
     }
-
-    // Tooltip texts
-//    private static int tooltipTextsHeight(final int w, final Font font) {
-//        return (font.split(RACK_TOOLTIP_INSERT_TEXT, w).size() + font.split(RACK_TOOLTIP_EXTRACT_TEXT, w).size()) * font.lineHeight;
-//    }
-
-//    private static void extractTooltipTexts(final int x, final int y, final int w, final int h, final Font font, final GuiGraphicsExtractor graphics) {
-//        int drawY = y;
-//        graphics.textWithWordWrap(font, RACK_TOOLTIP_INSERT_TEXT, x, y, w, 0xFFAAAAAA);
-//        drawY += font.split(RACK_TOOLTIP_INSERT_TEXT, w).size() * font.lineHeight;
-//        graphics.textWithWordWrap(font, RACK_TOOLTIP_EXTRACT_TEXT, x, drawY, w, 0xFFAAAAAA);
-//    }
 
     // Progress bar
     private static int getProgressBarFill(final int w, final int size, final int capacity) {
