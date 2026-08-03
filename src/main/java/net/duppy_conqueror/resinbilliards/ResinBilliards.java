@@ -6,6 +6,7 @@ import net.duppy_conqueror.resinbilliards.cauldron.ModCauldronInteractions;
 import net.duppy_conqueror.resinbilliards.dispenser.ModDispenserBehavior;
 import net.duppy_conqueror.resinbilliards.item.ModCreativeModeTabs;
 import net.duppy_conqueror.resinbilliards.item.ModItems;
+import net.duppy_conqueror.resinbilliards.network.payload.ModPayloads;
 import net.fabricmc.api.ModInitializer;
 
 import org.slf4j.Logger;
@@ -23,5 +24,6 @@ public class ResinBilliards implements ModInitializer {
 		ModCauldronInteractions.init();
 		ModDispenserBehavior.init();
 		ModStrippableBlocks.init();
+		ModPayloads.init();
 	}
 }
