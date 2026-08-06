@@ -1,6 +1,5 @@
 package net.duppy_conqueror.resinbilliards.client.gui.screens.inventory.tooltip;
 
-import net.duppy_conqueror.resinbilliards.ResinBilliards;
 import net.duppy_conqueror.resinbilliards.item.component.RackContents;
 import net.duppy_conqueror.resinbilliards.utils.RackContentsUtils;
 import net.minecraft.ChatFormatting;
@@ -99,7 +98,6 @@ public class ClientRackTooltip implements ClientTooltipComponent {
     }
 
     private void extractNonEmptyRackTooltip(final Font font, final int x, final int y, final int w, final int h, final GuiGraphicsExtractor graphics) {
-        ResinBilliards.LOGGER.info("extractNonEmptyRackTooltip: x = {}", x);
         int drawY = y;
         final List<Vec3> placementOffsets = contents.placementOffsets();
         if (placementOffsets == RackContentsUtils.TRIANGULAR_6) {
