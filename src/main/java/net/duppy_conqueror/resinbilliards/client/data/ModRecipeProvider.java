@@ -1,17 +1,21 @@
 package net.duppy_conqueror.resinbilliards.client.data;
 
+import net.duppy_conqueror.resinbilliards.ResinBilliards;
 import net.duppy_conqueror.resinbilliards.item.ModItems;
 import net.duppy_conqueror.resinbilliards.utils.ColorUtils;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -26,7 +30,7 @@ public class ModRecipeProvider extends RecipeProvider {
     public void buildRecipes() {
         final List<Item> dyes = Items.DYE.asList();
         this.smeltingResultFromBase(ModItems.SMOOTH_RESIN_BLOCK, Items.RESIN_BLOCK);
-        this.colorItemWithDye(dyes, Stream.concat(ModItems.STAINED_SMOOTH_RESIN_BLOCKS.asList().stream(), Stream.of(ModItems.SMOOTH_RESIN_BLOCK)).toList(), "smooth_resin_block", RecipeCategory.BUILDING_BLOCKS);
+        this.colorItemWithDye(dyes, Stream.concat(ModItems.STAINED_SMOOTH_RESIN_BLOCKS.asList().stream().map(DeferredHolder::get), Stream.of(ModItems.SMOOTH_RESIN_BLOCK.get())).toList(), "smooth_resin_block", RecipeCategory.BUILDING_BLOCKS);
         this.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_SMOOTH_RESIN_BLOCK)
             .define('#', Items.GOLD_NUGGET)
             .define('X', ModItems.SMOOTH_RESIN_BLOCK)
@@ -84,6 +88,20 @@ public class ModRecipeProvider extends RecipeProvider {
             .save(this.output);
     }
 
+    @Override
+    protected void colorWithDye(List<Item> dyes, List<Item> dyedItems, @Nullable Item uncoloredItem, String groupName, RecipeCategory category) {
+        for (int dyeIndex = 0; dyeIndex < dyes.size(); ++dyeIndex) {
+            final Item dye = dyes.get(dyeIndex);
+            final Item dyedItem = dyedItems.get(dyeIndex);
+            Stream<Item> sourceItems = dyedItems.stream().filter((b) -> !b.equals(dyedItem));
+            if (uncoloredItem != null) {
+                sourceItems = Stream.concat(sourceItems, Stream.of(uncoloredItem));
+            }
+            final String recipeId = ResinBilliards.MOD_ID + ":dye_" + getItemName(dyedItem);
+            this.shapeless(category, dyedItem).requires(dye).requires(Ingredient.of(sourceItems)).group(groupName).unlockedBy("has_needed_dye", this.has(dye)).save(this.output, recipeId);
+        }
+    }
+
     private void stripedResinBlock(final ItemLike result, final ItemLike base, final DyeColor dyeColor) {
         this.shaped(RecipeCategory.BUILDING_BLOCKS, result)
             .define('#', Items.DYE.pick(dyeColor))
@@ -102,18 +120,19 @@ public class ModRecipeProvider extends RecipeProvider {
             .save(this.output);
     }
 
-    public static class ModRecipeProviderRunner extends FabricRecipeProvider {
-        public ModRecipeProviderRunner(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
-            super(output, registriesFuture);
-        }
-
-        @Override
-        public String getName() {
-            return "ResinBilliards Mod Recipes";
+    public static class Runner extends RecipeProvider.Runner {
+        public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+            super(output, registries);
         }
 
         protected RecipeProvider createRecipeProvider(final HolderLookup.Provider registries, final RecipeOutput output) {
             return new ModRecipeProvider(registries, output);
+        }
+
+
+        @Override
+        public String getName() {
+            return "ResinBilliards Mod Recipes";
         }
     }
 }
