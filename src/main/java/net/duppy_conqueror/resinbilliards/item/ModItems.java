@@ -1,5 +1,6 @@
 package net.duppy_conqueror.resinbilliards.item;
 
+import net.duppy_conqueror.resinbilliards.ResinBilliards;
 import net.duppy_conqueror.resinbilliards.block.ModBlocks;
 import net.duppy_conqueror.resinbilliards.component.ModDataComponents;
 import net.duppy_conqueror.resinbilliards.item.component.RackContents;
@@ -7,8 +8,7 @@ import net.duppy_conqueror.resinbilliards.references.ModBlockItemIds;
 import net.duppy_conqueror.resinbilliards.references.ModItemIds;
 import net.duppy_conqueror.resinbilliards.utils.ColorUtils;
 import net.duppy_conqueror.resinbilliards.utils.RackContentsUtils;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
@@ -16,93 +16,100 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColorCollection;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
 public class ModItems {
-    public static final Item SMOOTH_RESIN_BLOCK;
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ResinBilliards.MOD_ID);
 
-    public static final Item WHITE_SMOOTH_RESIN_BLOCK;
-    public static final Item LIGHT_GRAY_SMOOTH_RESIN_BLOCK;
-    public static final Item GRAY_SMOOTH_RESIN_BLOCK;
-    public static final Item BLACK_SMOOTH_RESIN_BLOCK;
-    public static final Item BROWN_SMOOTH_RESIN_BLOCK;
-    public static final Item RED_SMOOTH_RESIN_BLOCK;
-    public static final Item ORANGE_SMOOTH_RESIN_BLOCK;
-    public static final Item YELLOW_SMOOTH_RESIN_BLOCK;
-    public static final Item LIME_SMOOTH_RESIN_BLOCK;
-    public static final Item GREEN_SMOOTH_RESIN_BLOCK;
-    public static final Item CYAN_SMOOTH_RESIN_BLOCK;
-    public static final Item LIGHT_BLUE_SMOOTH_RESIN_BLOCK;
-    public static final Item BLUE_SMOOTH_RESIN_BLOCK;
-    public static final Item PURPLE_SMOOTH_RESIN_BLOCK;
-    public static final Item MAGENTA_SMOOTH_RESIN_BLOCK;
-    public static final Item PINK_SMOOTH_RESIN_BLOCK;
-    public static final Item GOLDEN_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> SMOOTH_RESIN_BLOCK;
 
-    public static final Item WHITE_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item LIGHT_GRAY_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item GRAY_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item BLACK_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item BROWN_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item RED_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item ORANGE_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item YELLOW_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item LIME_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item GREEN_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item CYAN_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item LIGHT_BLUE_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item BLUE_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item PURPLE_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item MAGENTA_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item PINK_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Item GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> LIGHT_GRAY_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> GRAY_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> BLACK_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> BROWN_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> RED_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> ORANGE_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> YELLOW_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> LIME_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> GREEN_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> CYAN_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> LIGHT_BLUE_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> BLUE_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> PURPLE_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> MAGENTA_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> PINK_SMOOTH_RESIN_BLOCK;
+    public static final DeferredItem<Item> GOLDEN_SMOOTH_RESIN_BLOCK;
 
-    public static final Item WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_GRAY_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_BLACK_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_BROWN_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_RED_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_ORANGE_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_YELLOW_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_LIME_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_GREEN_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_CYAN_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_LIGHT_BLUE_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_BLUE_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_PURPLE_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_MAGENTA_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_PINK_RESIN_BLOCK;
-    public static final Item WHITE_STRIPED_GOLDEN_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> LIGHT_GRAY_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> GRAY_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> BLACK_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> BROWN_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> RED_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> ORANGE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> YELLOW_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> LIME_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> GREEN_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> CYAN_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> LIGHT_BLUE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> BLUE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> PURPLE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> MAGENTA_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> PINK_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED;
 
-    public static final Item WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_GRAY_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_BLACK_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_BROWN_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_RED_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_ORANGE_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_YELLOW_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_LIME_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_GREEN_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_CYAN_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_LIGHT_BLUE_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_BLUE_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_PURPLE_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_MAGENTA_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_PINK_RESIN_BLOCK_LABELLED;
-    public static final Item WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_GRAY_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_BLACK_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_BROWN_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_RED_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_ORANGE_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_YELLOW_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_LIME_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_GREEN_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_CYAN_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_LIGHT_BLUE_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_BLUE_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_PURPLE_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_MAGENTA_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_PINK_RESIN_BLOCK;
+    public static final DeferredItem<Item> WHITE_STRIPED_GOLDEN_RESIN_BLOCK;
 
-    public static final ColorCollection<Item> STAINED_SMOOTH_RESIN_BLOCKS;
-    public static final ColorCollection<Item> STAINED_SMOOTH_RESIN_BLOCKS_LABELLED;
-    public static final ColorCollection<Item> WHITE_STRIPED_RESIN_BLOCKS;
-    public static final ColorCollection<Item> WHITE_STRIPED_RESIN_BLOCKS_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_GRAY_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_BLACK_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_BROWN_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_RED_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_ORANGE_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_YELLOW_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_LIME_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_GREEN_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_CYAN_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_LIGHT_BLUE_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_BLUE_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_PURPLE_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_MAGENTA_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_PINK_RESIN_BLOCK_LABELLED;
+    public static final DeferredItem<Item> WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED;
 
-    public static final Item SMALL_TRIANGULAR_RACK;
-    public static final Item MEDIUM_TRIANGULAR_RACK;
-    public static final Item LARGE_TRIANGULAR_RACK;
-    public static final Item DIAMOND_SHAPED_RACK;
+    public static final ColorCollection<DeferredItem<Item>> STAINED_SMOOTH_RESIN_BLOCKS;
+    public static final ColorCollection<DeferredItem<Item>> STAINED_SMOOTH_RESIN_BLOCKS_LABELLED;
+    public static final ColorCollection<DeferredItem<Item>> WHITE_STRIPED_RESIN_BLOCKS;
+    public static final ColorCollection<DeferredItem<Item>> WHITE_STRIPED_RESIN_BLOCKS_LABELLED;
+
+    public static final DeferredItem<Item> SMALL_TRIANGULAR_RACK;
+    public static final DeferredItem<Item> MEDIUM_TRIANGULAR_RACK;
+    public static final DeferredItem<Item> LARGE_TRIANGULAR_RACK;
+    public static final DeferredItem<Item> DIAMOND_SHAPED_RACK;
 
     static {
         SMOOTH_RESIN_BLOCK = registerBlockItem(ModBlockItemIds.SMOOTH_RESIN_BLOCK, ModBlocks.SMOOTH_RESIN_BLOCK);
@@ -206,64 +213,60 @@ public class ModItems {
         );
 
         SMALL_TRIANGULAR_RACK = registerItem(ModItemIds.SMALL_TRIANGULAR_RACK, RackItem::new,
-            new Properties().stacksTo(1)
+            () -> new Properties().stacksTo(1)
                 .component(ModDataComponents.RACK_CONTENTS, new RackContents(RackContentsUtils.TRIANGULAR_6))
         );
         MEDIUM_TRIANGULAR_RACK = registerItem(ModItemIds.MEDIUM_TRIANGULAR_RACK, RackItem::new,
-            new Properties().stacksTo(1)
+            () -> new Properties().stacksTo(1)
                 .component(ModDataComponents.RACK_CONTENTS, new RackContents(RackContentsUtils.TRIANGULAR_10))
         );
         LARGE_TRIANGULAR_RACK = registerItem(ModItemIds.LARGE_TRIANGULAR_RACK, RackItem::new,
-            new Properties().stacksTo(1)
+            () -> new Properties().stacksTo(1)
                 .component(ModDataComponents.RACK_CONTENTS, new RackContents(RackContentsUtils.TRIANGULAR_15))
         );
         DIAMOND_SHAPED_RACK = registerItem(ModItemIds.DIAMOND_SHAPED_RACK, RackItem::new,
-            new Properties().stacksTo(1)
+            () -> new Properties().stacksTo(1)
                 .component(ModDataComponents.RACK_CONTENTS, new RackContents(RackContentsUtils.DIAMOND_9))
         );
     }
 
-    public static void init() {
-
+    public static void init(IEventBus modEventBus) {
+        ITEMS.register(modEventBus);
     }
 
-    private static Item registerBlockItem(final BlockItemId blockItemId, final Block block) {
+    private static DeferredItem<Item> registerBlockItem(final BlockItemId blockItemId, final DeferredBlock<Block> block) {
         return registerBlockItem(blockItemId, block, BlockItem::new);
     }
 
-    private static Item registerBlockItem(final BlockItemId blockItemId, final Block block, final Item.Properties itemProperties) {
+    private static DeferredItem<Item> registerBlockItem(final BlockItemId blockItemId, final DeferredBlock<Block> block, final Item.Properties itemProperties) {
         return registerBlockItem(blockItemId, block, BlockItem::new, itemProperties);
     }
 
-    private static Item registerBlockItem(final BlockItemId blockItemId, final Block block, final UnaryOperator<Item.Properties> propertiesFunction) {
+    private static DeferredItem<Item> registerBlockItem(final BlockItemId blockItemId, final DeferredBlock<Block> block, final UnaryOperator<Item.Properties> propertiesFunction) {
         return registerBlockItem(blockItemId, block, (b, p) -> new BlockItem(b, propertiesFunction.apply(p)));
     }
 
-    private static BlockItem registerBlockItem(final BlockItemId blockItemId, final Block block, final BiFunction<Block, Item.Properties, BlockItem> itemFactory) {
+    private static DeferredItem<Item> registerBlockItem(final BlockItemId blockItemId, final DeferredBlock<Block> block, final BiFunction<Block, Item.Properties, Item> itemFactory) {
         return registerBlockItem(blockItemId, block, itemFactory, new Item.Properties());
     }
 
-    private static BlockItem registerBlockItem(final BlockItemId blockItemId, final Block block, final BiFunction<Block, Item.Properties, BlockItem> itemFactory, final Item.Properties itemProperties) {
-        final ResourceKey<Item> itemResourceKey = blockItemId.item();
-        final BlockItem blockItem = itemFactory.apply(block, itemProperties.setId(itemResourceKey).useBlockDescriptionPrefix());
-        blockItem.registerBlocks(Item.BY_BLOCK, blockItem);
-        return Registry.register(BuiltInRegistries.ITEM, itemResourceKey, blockItem);
+    private static DeferredItem<Item> registerBlockItem(final BlockItemId blockItemId, final DeferredBlock<Block> block, final BiFunction<Block, Item.Properties, Item> itemFactory, final Item.Properties itemProperties) {
+        return ITEMS.registerItem(blockItemId.item().identifier().getPath(), p -> itemFactory.apply(block.get(), p), itemProperties::useBlockDescriptionPrefix);
     }
 
-    private static Item registerItem(final ResourceKey<Item> id, final Properties properties) {
-        return registerItem(id, Item::new, properties);
+    private static DeferredItem<Item> registerItem(final ResourceKey<Item> id, final Properties properties) {
+        return registerItem(id, Item::new, () -> properties);
     }
 
-    private static Item registerItem(final ResourceKey<Item> id) {
-        return registerItem(id, Item::new, new Properties());
+    private static DeferredItem<Item> registerItem(final ResourceKey<Item> id) {
+        return registerItem(id, Item::new, Properties::new);
     }
 
-    private static Item registerItem(final ResourceKey<Item> id, final Function<Properties, Item> itemFactory) {
-        return registerItem(id, itemFactory, new Properties());
+    private static DeferredItem<Item> registerItem(final ResourceKey<Item> id, final Function<Properties, Item> itemFactory) {
+        return registerItem(id, itemFactory, Properties::new);
     }
 
-    private static Item registerItem(final ResourceKey<Item> id, final Function<Properties, Item> itemFactory, final Properties properties) {
-        Item item = itemFactory.apply(properties.setId(id));
-        return Registry.register(BuiltInRegistries.ITEM, id, item);
+    private static DeferredItem<Item> registerItem(final ResourceKey<Item> id, final Function<Properties, Item> itemFactory, final Supplier<Properties> propertiesSupplier) {
+        return ITEMS.registerItem(id.identifier().getPath(), itemFactory, propertiesSupplier);
     }
 }
