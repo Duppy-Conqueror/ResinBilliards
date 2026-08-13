@@ -16,15 +16,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-import static net.duppy_conqueror.resinbilliards.mixin.CauldronInteractionAccessor.DispatcherAccessor;
-
 public class ModCauldronInteractions {
     static {
-        final DispatcherAccessor waterCauldronInteractions = (DispatcherAccessor) CauldronInteractions.WATER;
-        waterCauldronInteractions.resinbilliards$put(ModBlockItemTags.STAINED_RESIN_BLOCKS.item(), undyeInteraction(ModItems.SMOOTH_RESIN_BLOCK));
-        waterCauldronInteractions.resinbilliards$put(ModItems.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED, undyeInteraction(ModItems.GOLDEN_SMOOTH_RESIN_BLOCK));
-        waterCauldronInteractions.resinbilliards$put(ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK, undyeInteraction(ModItems.GOLDEN_SMOOTH_RESIN_BLOCK));
-        waterCauldronInteractions.resinbilliards$put(ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED, undyeInteraction(ModItems.GOLDEN_SMOOTH_RESIN_BLOCK));
+        final CauldronInteraction.Dispatcher waterCauldronInteractions = CauldronInteractions.WATER;
+        waterCauldronInteractions.put(ModBlockItemTags.STAINED_RESIN_BLOCKS.item(), undyeInteraction(ModItems.SMOOTH_RESIN_BLOCK.get()));
+        waterCauldronInteractions.put(ModItems.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED.get(), undyeInteraction(ModItems.GOLDEN_SMOOTH_RESIN_BLOCK.get()));
+        waterCauldronInteractions.put(ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK.get(), undyeInteraction(ModItems.GOLDEN_SMOOTH_RESIN_BLOCK.get()));
+        waterCauldronInteractions.put(ModItems.WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED.get(), undyeInteraction(ModItems.GOLDEN_SMOOTH_RESIN_BLOCK.get()));
     }
 
     public static void init() {
