@@ -1,11 +1,11 @@
 package net.duppy_conqueror.resinbilliards.block;
 
+import net.duppy_conqueror.resinbilliards.ResinBilliards;
 import net.duppy_conqueror.resinbilliards.mixin.BlockAccessor;
 import net.duppy_conqueror.resinbilliards.references.ModBlockItemIds;
 import net.duppy_conqueror.resinbilliards.utils.ColorUtils;
+
 import net.minecraft.core.Direction;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.DyeColor;
@@ -16,87 +16,92 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Function;
 
 public class ModBlocks {
-    public static final Block SMOOTH_RESIN_BLOCK;
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ResinBilliards.MOD_ID);
 
-    public static final Block WHITE_SMOOTH_RESIN_BLOCK;
-    public static final Block LIGHT_GRAY_SMOOTH_RESIN_BLOCK;
-    public static final Block GRAY_SMOOTH_RESIN_BLOCK;
-    public static final Block BLACK_SMOOTH_RESIN_BLOCK;
-    public static final Block BROWN_SMOOTH_RESIN_BLOCK;
-    public static final Block RED_SMOOTH_RESIN_BLOCK;
-    public static final Block ORANGE_SMOOTH_RESIN_BLOCK;
-    public static final Block YELLOW_SMOOTH_RESIN_BLOCK;
-    public static final Block LIME_SMOOTH_RESIN_BLOCK;
-    public static final Block GREEN_SMOOTH_RESIN_BLOCK;
-    public static final Block CYAN_SMOOTH_RESIN_BLOCK;
-    public static final Block LIGHT_BLUE_SMOOTH_RESIN_BLOCK;
-    public static final Block BLUE_SMOOTH_RESIN_BLOCK;
-    public static final Block PURPLE_SMOOTH_RESIN_BLOCK;
-    public static final Block MAGENTA_SMOOTH_RESIN_BLOCK;
-    public static final Block PINK_SMOOTH_RESIN_BLOCK;
-    public static final Block GOLDEN_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> SMOOTH_RESIN_BLOCK;
 
-    public static final Block WHITE_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block LIGHT_GRAY_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block GRAY_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block BLACK_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block BROWN_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block RED_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block ORANGE_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block YELLOW_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block LIME_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block GREEN_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block CYAN_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block LIGHT_BLUE_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block BLUE_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block PURPLE_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block MAGENTA_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block PINK_SMOOTH_RESIN_BLOCK_LABELLED;
-    public static final Block GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> LIGHT_GRAY_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> GRAY_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> BLACK_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> BROWN_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> RED_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> ORANGE_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> YELLOW_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> LIME_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> GREEN_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> CYAN_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> LIGHT_BLUE_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> BLUE_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> PURPLE_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> MAGENTA_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> PINK_SMOOTH_RESIN_BLOCK;
+    public static final DeferredBlock<Block> GOLDEN_SMOOTH_RESIN_BLOCK;
 
-    public static final Block WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_GRAY_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_BLACK_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_BROWN_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_RED_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_ORANGE_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_YELLOW_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_LIME_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_GREEN_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_CYAN_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_LIGHT_BLUE_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_BLUE_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_PURPLE_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_MAGENTA_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_PINK_RESIN_BLOCK;
-    public static final Block WHITE_STRIPED_GOLDEN_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> LIGHT_GRAY_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> GRAY_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> BLACK_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> BROWN_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> RED_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> ORANGE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> YELLOW_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> LIME_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> GREEN_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> CYAN_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> LIGHT_BLUE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> BLUE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> PURPLE_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> MAGENTA_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> PINK_SMOOTH_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED;
 
-    public static final Block WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_GRAY_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_BLACK_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_BROWN_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_RED_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_ORANGE_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_YELLOW_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_LIME_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_GREEN_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_CYAN_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_LIGHT_BLUE_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_BLUE_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_PURPLE_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_MAGENTA_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_PINK_RESIN_BLOCK_LABELLED;
-    public static final Block WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_GRAY_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_BLACK_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_BROWN_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_RED_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_ORANGE_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_YELLOW_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_LIME_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_GREEN_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_CYAN_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_LIGHT_BLUE_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_BLUE_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_PURPLE_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_MAGENTA_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_PINK_RESIN_BLOCK;
+    public static final DeferredBlock<Block> WHITE_STRIPED_GOLDEN_RESIN_BLOCK;
 
-    public static final ColorCollection<Block> STAINED_SMOOTH_RESIN_BLOCKS;
-    public static final ColorCollection<Block> STAINED_SMOOTH_RESIN_BLOCKS_LABELLED;
-    public static final ColorCollection<Block> WHITE_STRIPED_RESIN_BLOCKS;
-    public static final ColorCollection<Block> WHITE_STRIPED_RESIN_BLOCKS_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_LIGHT_GRAY_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_GRAY_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_BLACK_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_BROWN_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_RED_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_ORANGE_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_YELLOW_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_LIME_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_GREEN_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_CYAN_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_LIGHT_BLUE_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_BLUE_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_PURPLE_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_MAGENTA_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_PINK_RESIN_BLOCK_LABELLED;
+    public static final DeferredBlock<Block> WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED;
+
+    public static final ColorCollection<DeferredBlock<Block>> STAINED_SMOOTH_RESIN_BLOCKS;
+    public static final ColorCollection<DeferredBlock<Block>> STAINED_SMOOTH_RESIN_BLOCKS_LABELLED;
+    public static final ColorCollection<DeferredBlock<Block>> WHITE_STRIPED_RESIN_BLOCKS;
+    public static final ColorCollection<DeferredBlock<Block>> WHITE_STRIPED_RESIN_BLOCKS_LABELLED;
 
     static {
         SMOOTH_RESIN_BLOCK = registerBlock(ModBlockItemIds.SMOOTH_RESIN_BLOCK, Block::new,
@@ -202,16 +207,16 @@ public class ModBlocks {
         );
     }
 
-    public static void init() {
-
+    public static void init(IEventBus modEventBus) {
+        BLOCKS.register(modEventBus);
     }
 
-    private static Block registerBlock(final BlockItemId blockItemId, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties properties) {
+    private static DeferredBlock<Block> registerBlock(final BlockItemId blockItemId, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties properties) {
         return registerBlock(blockItemId.block(), blockFactory, properties);
     }
 
-    private static Block registerBlock(final ResourceKey<Block> blockResourceKey, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties properties) {
-        return Registry.register(BuiltInRegistries.BLOCK, blockResourceKey, blockFactory.apply(properties.setId(blockResourceKey)));
+    private static DeferredBlock<Block> registerBlock(final ResourceKey<Block> blockResourceKey, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties properties) {
+        return BLOCKS.registerBlock(blockResourceKey.identifier().getPath(), blockFactory, () -> properties);
     }
 
     private static Function<BlockBehaviour.Properties, Block> rotatedPillarBlockFactory(final Direction.@Nullable Axis defaultAxis) {
