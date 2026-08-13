@@ -1,11 +1,12 @@
 package net.duppy_conqueror.resinbilliards.client.data;
 
+import net.duppy_conqueror.resinbilliards.ResinBilliards;
 import net.duppy_conqueror.resinbilliards.references.ModItemIds;
 import net.duppy_conqueror.resinbilliards.tags.ModBlockItemTags;
 import net.duppy_conqueror.resinbilliards.tags.ModItemTags;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BlockItemTagAppender;
 import net.minecraft.data.tags.BlockItemTagsProvider;
 import net.minecraft.references.BlockItemId;
@@ -14,11 +15,13 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
+
 import java.util.concurrent.CompletableFuture;
 
-public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
-    public ModItemTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
-        super(output, registryLookupFuture);
+public class ModItemTagsProvider extends ItemTagsProvider {
+    public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+        super(output, lookupProvider, ResinBilliards.MOD_ID);
     }
 
     protected BlockItemTagAppender<Item> tag(final TagKey<Item> tag) {
@@ -33,6 +36,7 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         new ModBlockItemTagsProvider(tagId -> BlockItemTagsProvider.wrapForItems(this.tag(tagId.item()))).run();
+
         this.tag(ModItemTags.RACKS)
             .add(ModItemIds.SMALL_TRIANGULAR_RACK)
             .add(ModItemIds.MEDIUM_TRIANGULAR_RACK)
