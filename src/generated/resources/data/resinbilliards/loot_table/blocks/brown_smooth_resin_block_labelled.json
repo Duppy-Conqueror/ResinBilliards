@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "resinbilliards:brown_smooth_resin_block_labelled"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "resinbilliards:blocks/brown_smooth_resin_block_labelled"
+}
