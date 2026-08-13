@@ -4,6 +4,9 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "BlockAccessor",
+    "AbstractContainerScreenMixin",
+    "BlockModelGeneratorsAccessor",
+    "ClientTooltipComponentMixin"
   ],
   "injectors": {
     "defaultRequire": 1

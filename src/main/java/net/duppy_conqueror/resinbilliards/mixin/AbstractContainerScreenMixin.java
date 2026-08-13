@@ -1,5 +1,6 @@
-package net.duppy_conqueror.resinbilliards.client.mixin;
+package net.duppy_conqueror.resinbilliards.mixin;
 
+import net.duppy_conqueror.resinbilliards.ResinBilliards;
 import net.duppy_conqueror.resinbilliards.client.gui.RackMouseActions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;

@@ -1,4 +1,4 @@
-package net.duppy_conqueror.resinbilliards.client.mixin;
+package net.duppy_conqueror.resinbilliards.mixin;
 
 import net.duppy_conqueror.resinbilliards.client.gui.screens.inventory.tooltip.ClientRackTooltip;
 import net.duppy_conqueror.resinbilliards.inventory.tooltip.RackToolTip;
@@ -17,7 +17,7 @@ public interface ClientTooltipComponentMixin {
         at = @At("HEAD"),
         cancellable = true
     )
-    private static void onCreate(final TooltipComponent component, CallbackInfoReturnable<ClientTooltipComponent> cir) {
+    private static void onCreate_handleRackToolTip(final TooltipComponent component, CallbackInfoReturnable<ClientTooltipComponent> cir) {
         if (component instanceof RackToolTip(RackContents rackContents)) {
             cir.setReturnValue(new ClientRackTooltip(rackContents));
         }

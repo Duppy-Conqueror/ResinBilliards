@@ -1,4 +1,4 @@
-package net.duppy_conqueror.resinbilliards.client.mixin;
+package net.duppy_conqueror.resinbilliards.mixin;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
