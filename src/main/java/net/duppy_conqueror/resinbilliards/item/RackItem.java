@@ -203,7 +203,7 @@ public class RackItem extends Item {
             final RackContents.Entry entry = contents.entries().get(i);
             final Vec3 placementOffset = contents.placementOffsets().get(i);
             final PostSpawnProcessor<SulfurCube> postSpawnProcessor = getPostSpawnProcessor(spawnCenterPos, useDirection, placementOffset, entry);
-            final Entity maybeSpawned = EntityTypes.SULFUR_CUBE.spawn(level, postSpawnProcessor, spawnCenterPos, EntitySpawnReason.RESIN_BILLIARDS_RACK_ITEM_USE, tryMoveDown, movedUp);
+            final Entity maybeSpawned = EntityTypes.SULFUR_CUBE.spawn(level, postSpawnProcessor, spawnCenterPos, EntitySpawnReason.MOB_SUMMONED, tryMoveDown, movedUp);
 
             if (maybeSpawned != null) {
                 spawned.add(maybeSpawned);
