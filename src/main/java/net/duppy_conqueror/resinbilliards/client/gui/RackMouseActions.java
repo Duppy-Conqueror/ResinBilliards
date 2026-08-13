@@ -1,15 +1,18 @@
 package net.duppy_conqueror.resinbilliards.client.gui;
 
+import net.duppy_conqueror.resinbilliards.ResinBilliards;
 import net.duppy_conqueror.resinbilliards.item.RackItem;
 import net.duppy_conqueror.resinbilliards.network.payload.ServerboundSelectRackEntryPayload;
 import net.duppy_conqueror.resinbilliards.tags.ModItemTags;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.ScrollWheelHandler;
 import net.minecraft.client.gui.ItemSlotMouseAction;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import org.joml.Vector2i;
 
 public class RackMouseActions implements ItemSlotMouseAction {
@@ -67,7 +70,8 @@ public class RackMouseActions implements ItemSlotMouseAction {
             RackItem.toggleSelectedIndex(rackItem, selectedEntryIndex);
 
             // Send server-bound payload on the toggle
-            ClientPlayNetworking.send(new ServerboundSelectRackEntryPayload(slotIndex, selectedEntryIndex));
+//            ClientPlayNetworking.send(new ServerboundSelectRackEntryPayload(slotIndex, selectedEntryIndex));
+            ClientPacketDistributor.sendToServer(new ServerboundSelectRackEntryPayload(slotIndex, selectedEntryIndex));
         }
     }
 }
