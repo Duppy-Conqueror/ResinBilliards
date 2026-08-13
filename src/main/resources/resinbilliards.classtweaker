@@ -1,2 +1,0 @@
-classTweaker v2 official
-extend-enum net/minecraft/world/entity/EntitySpawnReason RESIN_BILLIARDS_RACK_ITEM_USE
