@@ -1,56 +1,63 @@
 package net.duppy_conqueror.resinbilliards.client.data;
 
+import net.duppy_conqueror.resinbilliards.ResinBilliards;
 import net.duppy_conqueror.resinbilliards.block.ModBlocks;
 import net.duppy_conqueror.resinbilliards.client.data.model.ModMaterials;
 import net.duppy_conqueror.resinbilliards.client.data.model.ModModelTemplates;
 import net.duppy_conqueror.resinbilliards.client.data.model.ModTextureSlots;
-import net.duppy_conqueror.resinbilliards.client.mixin.BlockModelGeneratorsAccessor;
+import net.duppy_conqueror.resinbilliards.mixin.BlockModelGeneratorsAccessor;
 import net.duppy_conqueror.resinbilliards.item.ModItems;
 import net.duppy_conqueror.resinbilliards.utils.ColorUtils;
-import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColorCollection;
 
-public class ModModelProvider extends FabricModelProvider {
-    public ModModelProvider(FabricPackOutput output) {
-        super(output);
+public class ModModelProvider extends ModelProvider {
+    public ModModelProvider(PackOutput output) {
+        super(output, ResinBilliards.MOD_ID);
     }
 
     @Override
-    public void generateBlockStateModels(BlockModelGenerators generators) {
+    protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        this.generateBlockStateModels(blockModels);
+        this.generateItemModels(itemModels);
+    }
+
+    private void generateBlockStateModels(BlockModelGenerators generators) {
         // Smooth Resin Block
-        generators.createTrivialCube(ModBlocks.SMOOTH_RESIN_BLOCK);
+        generators.createTrivialCube(ModBlocks.SMOOTH_RESIN_BLOCK.get());
 
         // Stained Smooth Resin Blocks
-        ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.forEach(generators::createTrivialCube);
+        ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.forEach(db -> generators.createTrivialCube(db.get()));
 
         // Golden Smooth Resin Block
-        generators.createTrivialCube(ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK);
+        generators.createTrivialCube(ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK.get());
 
         // Stained Smooth Resin Blocks, Labelled
         ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor ->
             generateSmoothResinBlocksLabelled(generators,
-                ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS_LABELLED.pick(dyeColor),
-                ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor),
+                ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS_LABELLED.pick(dyeColor).get(),
+                ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor).get(),
                 SMOOTH_LABELS.pick(dyeColor)
             )
         );
 
         // Golden Smooth Resin Block, Labelled
         generateSmoothResinBlocksLabelled(generators,
-            ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED,
-            ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK,
+            ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK_LABELLED.get(),
+            ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK.get(),
             ModMaterials.LABEL_BEE
         );
 
@@ -58,27 +65,27 @@ public class ModModelProvider extends FabricModelProvider {
         ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor -> {
             if (dyeColor != DyeColor.WHITE) {
                 generateStripedResinBlocks(generators,
-                    ModBlocks.WHITE_STRIPED_RESIN_BLOCKS.pick(dyeColor),
-                    ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor),
-                    ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.white()
+                    ModBlocks.WHITE_STRIPED_RESIN_BLOCKS.pick(dyeColor).get(),
+                    ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor).get(),
+                    ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.white().get()
                 );
             }
         });
 
         // White-striped Golden Resin Block
         generateStripedResinBlocks(generators,
-            ModBlocks.WHITE_STRIPED_GOLDEN_RESIN_BLOCK,
-            ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK,
-            ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.white()
+            ModBlocks.WHITE_STRIPED_GOLDEN_RESIN_BLOCK.get(),
+            ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK.get(),
+            ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.white().get()
         );
 
         // White-striped Resin Blocks, Labelled
         ColorUtils.GAMEPLAY_COLOR_ORDER.forEach(dyeColor -> {
             if (dyeColor != DyeColor.WHITE) {
                 generateStripedResinBlocksLabelled(generators,
-                    ModBlocks.WHITE_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor),
-                    ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor),
-                    ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.white(),
+                    ModBlocks.WHITE_STRIPED_RESIN_BLOCKS_LABELLED.pick(dyeColor).get(),
+                    ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.pick(dyeColor).get(),
+                    ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.white().get(),
                     WHITE_STRIPED_LABELS.pick(dyeColor)
                 );
             }
@@ -86,19 +93,18 @@ public class ModModelProvider extends FabricModelProvider {
 
         // White-striped Golden Resin Blocks, Labelled
         generateStripedResinBlocksLabelled(generators,
-            ModBlocks.WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED,
-            ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK,
-            ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.white(),
+            ModBlocks.WHITE_STRIPED_GOLDEN_RESIN_BLOCK_LABELLED.get(),
+            ModBlocks.GOLDEN_SMOOTH_RESIN_BLOCK.get(),
+            ModBlocks.STAINED_SMOOTH_RESIN_BLOCKS.white().get(),
             ModMaterials.LABEL_SNOUT
         );
     }
 
-    @Override
-    public void generateItemModels(ItemModelGenerators generators) {
-        generators.generateFlatItem(ModItems.SMALL_TRIANGULAR_RACK, ModelTemplates.FLAT_ITEM);
-        generators.generateFlatItem(ModItems.MEDIUM_TRIANGULAR_RACK, ModelTemplates.FLAT_ITEM);
-        generators.generateFlatItem(ModItems.LARGE_TRIANGULAR_RACK, ModelTemplates.FLAT_ITEM);
-        generators.generateFlatItem(ModItems.DIAMOND_SHAPED_RACK, ModelTemplates.FLAT_ITEM);
+    private void generateItemModels(ItemModelGenerators generators) {
+        generators.generateFlatItem(ModItems.SMALL_TRIANGULAR_RACK.get(), ModelTemplates.FLAT_ITEM);
+        generators.generateFlatItem(ModItems.MEDIUM_TRIANGULAR_RACK.get(), ModelTemplates.FLAT_ITEM);
+        generators.generateFlatItem(ModItems.LARGE_TRIANGULAR_RACK.get(), ModelTemplates.FLAT_ITEM);
+        generators.generateFlatItem(ModItems.DIAMOND_SHAPED_RACK.get(), ModelTemplates.FLAT_ITEM);
     }
 
     private void generateSmoothResinBlocksLabelled(BlockModelGenerators generators, final Block block, final Block baseTextureBlock, final Material label) {
