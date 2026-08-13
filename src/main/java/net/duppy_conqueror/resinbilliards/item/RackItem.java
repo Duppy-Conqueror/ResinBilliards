@@ -172,7 +172,7 @@ public class RackItem extends Item {
     @Override
     public Optional<TooltipComponent> getTooltipImage(ItemStack rack) {
         final TooltipDisplay display = rack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
-        return !display.shows(ModDataComponents.RACK_CONTENTS) ?
+        return !display.shows(ModDataComponents.RACK_CONTENTS.get()) ?
             Optional.empty() :
             Optional.ofNullable(rack.get(ModDataComponents.RACK_CONTENTS)).map(RackToolTip::new);
     }
