@@ -17,6 +17,8 @@ public class ModBlockItemTags {
 
     public static final BlockItemTagId STAINED_RESIN_BLOCKS = create("stained_resin_blocks");
 
+    public static final BlockItemTagId GOLDEN_RESIN_BLOCKS = create("golden_resin_blocks");
+
     private static BlockItemTagId create(final String name) {
         final Identifier tagId = Identifier.fromNamespaceAndPath(ResinBilliards.MOD_ID, name);
         return BlockItemTagId.create(tagId, tagId);
