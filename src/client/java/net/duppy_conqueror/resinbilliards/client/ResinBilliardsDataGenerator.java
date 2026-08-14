@@ -12,5 +12,6 @@ public class ResinBilliardsDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModModelProvider::new);
 		pack.addProvider(ModBlockLootTableProvider::new);
 		pack.addProvider(ModItemTagsProvider::new);
+		pack.addProvider(ModBlockTagsProvider::new);
 	}
 }
