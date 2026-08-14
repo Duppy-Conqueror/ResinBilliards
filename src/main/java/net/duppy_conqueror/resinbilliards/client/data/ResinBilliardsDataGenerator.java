@@ -32,6 +32,7 @@ public class ResinBilliardsDataGenerator {
 			lookupProvider
 		));
 		generator.addProvider(true, new ModItemTagsProvider(packOutput, lookupProvider));
+		generator.addProvider(true, new ModBlockTagsProvider(packOutput, lookupProvider));
 		generator.addProvider(true, new ModDataMapProvider(packOutput, lookupProvider));
 	}
 }
