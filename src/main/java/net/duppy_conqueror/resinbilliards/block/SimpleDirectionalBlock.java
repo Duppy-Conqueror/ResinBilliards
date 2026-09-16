@@ -1,6 +1,5 @@
 package net.duppy_conqueror.resinbilliards.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
@@ -11,13 +10,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 
 public class SimpleDirectionalBlock extends DirectionalBlock {
-    public static final MapCodec<SimpleDirectionalBlock> CODEC = simpleCodec(SimpleDirectionalBlock::new);
-
-    @Override
-    public MapCodec<? extends DirectionalBlock> codec() {
-        return CODEC;
-    }
-
     public SimpleDirectionalBlock(final Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.SOUTH));
