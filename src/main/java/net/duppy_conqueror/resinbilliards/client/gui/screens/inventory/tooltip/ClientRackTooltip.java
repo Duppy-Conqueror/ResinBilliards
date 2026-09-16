@@ -288,7 +288,7 @@ public class ClientRackTooltip implements ClientTooltipComponent {
                 drawY = y - PROGRESSBAR_HEIGHT * 2 - PROGRESSBAR_MARGIN_Y;
             }
 
-            graphics.tooltip(font, lines, drawX, drawY, DefaultTooltipPositioner.INSTANCE, itemStack.get(DataComponents.TOOLTIP_STYLE));
+            graphics.tooltip(font, lines, drawX, drawY, DefaultTooltipPositioner.INSTANCE, itemStack.get(DataComponents.TOOLTIP_STYLE), true);
         }
     }
 
