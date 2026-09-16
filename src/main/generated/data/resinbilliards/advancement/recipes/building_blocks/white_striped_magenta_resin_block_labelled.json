@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "resinbilliards:white_striped_magenta_resin_block_labelled"
+        "recipes": "resinbilliards:white_striped_magenta_resin_block_labelled"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

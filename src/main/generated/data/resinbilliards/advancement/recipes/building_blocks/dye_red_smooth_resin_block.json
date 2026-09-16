@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "resinbilliards:dye_red_smooth_resin_block"
+        "recipes": "resinbilliards:dye_red_smooth_resin_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

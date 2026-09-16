@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "resinbilliards:white_striped_yellow_resin_block"
+        "recipes": "resinbilliards:white_striped_yellow_resin_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
