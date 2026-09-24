@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "resinbilliards:golden_smooth_resin_block_labelled"
+        "recipes": "resinbilliards:golden_smooth_resin_block_labelled"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

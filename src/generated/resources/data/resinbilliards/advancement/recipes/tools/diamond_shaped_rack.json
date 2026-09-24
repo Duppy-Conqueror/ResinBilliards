@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "resinbilliards:diamond_shaped_rack"
+        "recipes": "resinbilliards:diamond_shaped_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

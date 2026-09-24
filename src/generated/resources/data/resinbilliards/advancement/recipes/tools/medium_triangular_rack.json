@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "resinbilliards:medium_triangular_rack"
+        "recipes": "resinbilliards:medium_triangular_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
